@@ -20,10 +20,12 @@
 
 - Both production pages declare the correct language and distinct canonical URLs on `https://soli-ways.online/`.
 - French and English hreflang alternates are reciprocal and include `x-default`.
+- Both pages declare mobile viewport metadata, one H1, and a heading hierarchy with no skipped levels. Static link checks found no duplicate IDs or broken fragment links.
 - Sitemap contains the two clean canonical page URLs, not `.html` aliases.
 - Each page has one parseable JSON-LD graph with Organization, WebSite, WebPage, Event and FAQPage. The English page also has a BreadcrumbList.
 - The Event data identifies SOLICODE in Tangier, Morocco, and the organizer references the SOLIWAYS Organization node.
 - Open Graph metadata references the existing 1200 x 630 PNG and declares image dimensions and alt text.
+- Twitter Card title, description, image and alt metadata are present on both pages.
 - `robots.txt` points to the canonical sitemap URL. The deployed `frontend/` copies are authoritative under the Vercel `outputDirectory` setting.
 - Vercel configuration blocks `/ui-kit/` and build-tool config routes from public serving.
 - The source CSS already includes a reduced-motion media query. The CSS build could not be regenerated because the local Tailwind CLI dependency is not installed.
@@ -40,8 +42,10 @@
 
 - `node scripts/validate_all.js`: passed after changes (2 pages, 14 internal targets, 2 sitemap URLs).
 - JSON-LD parsing and key Event field checks: passed for both pages.
+- Re-audit: validator passed with 13 unique internal targets and 44 valid fragment links; both pages have one H1, no heading-level jumps and no duplicate IDs.
 - `git diff --check`: passed.
 - `python` XML parser: both root and deployed sitemap copies parse and contain exactly the two expected canonical URLs.
-- `node scripts/validate_all.js`: also checks document language, titles, descriptions, canonical URLs, JSON-LD parsing, image attributes, internal targets, crawler files, hreflang sitemap entries and Vercel routes.
+- `node scripts/validate_all.js`: also checks document structure, language, viewport, titles, descriptions, indexability, canonical URLs, page hreflang, JSON-LD parsing, image attributes, internal targets and fragments, Open Graph, Twitter Cards, crawler files, sitemap alternates and Vercel routes.
 - `npm.cmd run build:css`: attempted; blocked because `tailwindcss` is not installed in `frontend/node_modules`.
-- A standalone HTML5 conformance validator is not installed. Live HTTP checks, browser accessibility scans and remote rich-result validation were not available from this local audit.
+- Live HTTP checks were attempted with `curl`; this environment could not connect to `soli-ways.online:443`, so production status codes and redirect responses remain unverified. Static Vercel config sets `cleanUrls: true` and `trailingSlash: false`.
+- A standalone HTML5 conformance validator is not installed. Browser accessibility scans and remote rich-result validation were not available from this local audit.

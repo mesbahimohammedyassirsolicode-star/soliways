@@ -38,12 +38,18 @@ const pages = [
 ];
 
 const linkTargets = new Set();
+const fragmentTargets = new Map();
 
 for (const page of pages) {
   const html = read(page.file);
   const label = page.file;
 
+  check(/^<!doctype html>/i.test(html), `${label}: missing HTML5 doctype`);
+  check(/<head\b[\s\S]*?<\/head>/i.test(html), `${label}: missing complete head element`);
+  check(/<body\b[\s\S]*?<\/body>/i.test(html), `${label}: missing complete body element`);
   check(new RegExp(`<html lang="${page.lang}"`).test(html), `${label}: html lang must be ${page.lang}`);
+  check(/<meta name="viewport" content="width=device-width/i.test(html), `${label}: missing mobile viewport metadata`);
+  check(/<meta name="robots" content="index, follow">/.test(html), `${label}: page must be indexable`);
 
   const title = html.match(/<title>([^<]+)<\/title>/);
   check(title, `${label}: missing <title>`);
@@ -61,13 +67,42 @@ for (const page of pages) {
   }
 
   check(html.includes(`<link rel="canonical" href="${page.canonical}">`), `${label}: canonical must be ${page.canonical}`);
+  for (const [language, url] of Object.entries({
+    fr: 'https://soli-ways.online/',
+    en: 'https://soli-ways.online/en',
+    'x-default': 'https://soli-ways.online/'
+  })) {
+    check(
+      html.includes(`<link rel="alternate" hreflang="${language}" href="${url}">`),
+      `${label}: missing or incorrect ${language} hreflang alternate`
+    );
+  }
   check(html.includes(`<meta property="og:url" content="${page.ogUrl}">`), `${label}: og:url must be ${page.ogUrl}`);
+  for (const property of ['og:type', 'og:title', 'og:description', 'og:site_name', 'og:locale', 'og:image:alt']) {
+    check(html.includes(`property="${property}"`), `${label}: missing ${property} metadata`);
+  }
   check(html.includes('og:image" content="https://soli-ways.online/assets/img/og-soliways-2027.png"'), `${label}: OG image must be the PNG`);
-  check(html.includes('name="twitter:card"'), `${label}: missing Twitter card`);
+  check(html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'), `${label}: OG image dimensions must be 1200x630`);
+  for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
+    check(html.includes(`name="${name}"`), `${label}: missing ${name} metadata`);
+  }
+  check(html.includes('name="twitter:card" content="summary_large_image"'), `${label}: Twitter card must use summary_large_image`);
   check(html.includes('rel="manifest"'), `${label}: missing web manifest`);
 
   const h1s = html.match(/<h1\b/g) || [];
   check(h1s.length === 1, `${label}: expected exactly one h1, found ${h1s.length}`);
+  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((match) => Number(match[1]));
+  for (let index = 1; index < headings.length; index += 1) {
+    check(headings[index] <= headings[index - 1] + 1, `${label}: heading hierarchy skips from h${headings[index - 1]} to h${headings[index]}`);
+  }
+
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  const idSet = new Set(ids);
+  check(idSet.size === ids.length, `${label}: duplicate id attributes found`);
+  const fragments = [...html.matchAll(/\bhref="#([^"]+)"/g)].map((match) => match[1]);
+  const brokenFragments = [...new Set(fragments.filter((id) => !idSet.has(id)))];
+  check(brokenFragments.length === 0, `${label}: broken fragment links: ${brokenFragments.join(', ')}`);
+  fragmentTargets.set(label, fragments.length);
 
   const jsonLdBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   check(jsonLdBlocks.length === 1, `${label}: expected one JSON-LD block, found ${jsonLdBlocks.length}`);
@@ -140,8 +175,11 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[
 check(locs.length === 2, `sitemap.xml: expected 2 URLs, found ${locs.length}`);
 check(locs.includes('https://soli-ways.online/'), 'sitemap.xml: missing homepage');
 check(locs.includes('https://soli-ways.online/en'), 'sitemap.xml: missing /en');
+check(new Set(locs).size === locs.length, 'sitemap.xml: duplicate URL entries found');
 check(!sitemap.includes('/en.html'), 'sitemap.xml: must not contain /en.html');
 check((sitemap.match(/hreflang="en"/g) || []).length === 2, 'sitemap.xml: expected hreflang alternates on both URLs');
+check((sitemap.match(/hreflang="fr"/g) || []).length === 2, 'sitemap.xml: expected French hreflang alternates on both URLs');
+check((sitemap.match(/hreflang="x-default"/g) || []).length === 2, 'sitemap.xml: expected x-default alternates on both URLs');
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
 const today = new Date().toISOString().slice(0, 10);
 check(lastmods.length === 2 && lastmods.every((date) => date <= today), `sitemap.xml: lastmod must not be in the future (${lastmods.join(', ')})`);
@@ -185,6 +223,7 @@ try {
 if (vercel) {
   check(vercel.outputDirectory === 'frontend', 'vercel.json: outputDirectory must be frontend');
   check(vercel.cleanUrls === true, 'vercel.json: cleanUrls must be true');
+  check(vercel.trailingSlash === false, 'vercel.json: trailingSlash must be false');
   check(Array.isArray(vercel.headers) && vercel.headers.length > 0, 'vercel.json: missing security/cache headers');
   check(
     vercel.routes && vercel.routes.some((route) => String(route.src).includes('ui-kit')),
@@ -200,4 +239,4 @@ if (errors.length) {
   for (const error of errors) console.error(`error: ${error}`);
   process.exit(1);
 }
-console.log(`ok: ${pages.length} pages, ${linkTargets.size} internal targets, sitemap ${locs.length} URLs`);
+console.log(`ok: ${pages.length} pages, ${linkTargets.size} internal targets, ${[...fragmentTargets.values()].reduce((total, count) => total + count, 0)} fragment links, sitemap ${locs.length} URLs`);
