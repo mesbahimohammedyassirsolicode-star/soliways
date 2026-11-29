@@ -1,132 +1,61 @@
 # SOLIWAYS 2027 — Full AI-readable content
 
-> SOLIWAYS 2027 is a four-day technology event in Tangier, Morocco, organized by SOLIWAYS and held at SOLICODE from 13 to 16 April 2027; opening is April 13 at 14:00 Morocco time (UTC+01:00). It combines workshops, a forum, meetups, speaker talks and a web-development hackathon around web development, artificial intelligence, AI agents, AI automation with n8n, cybersecurity, digital marketing and IT freelancing.
+> SOLIWAYS 2027 is a four-day, in-person event about digital technologies and knowledge sharing. SOLIWAYS organizes the event at SOLICODE in Tangier, Morocco, from 13 to 16 April 2027. The official opening is 13 April at 14:00 Morocco time (UTC+01:00). The published programme includes six workshops, a jobs and internships forum, meetups, talks and a web hackathon.
 
-## Event facts
+## Verified event facts
 
-- Official name: SOLIWAYS 2027
-- Edition: 2027
-- Historical attendance: more than 1,000 people attended previous editions
-- Type: Technology event (workshops, talks, meetups, forum, hackathon)
-- Start: 2027-04-13T14:00:00+01:00
-- End date: 2027-04-16 (end time not published)
+- Official event name: SOLIWAYS 2027
+- Dates: 13–16 April 2027
+- Official opening: 13 April 2027 at 14:00 Morocco time (UTC+01:00)
+- Start timestamp: 2027-04-13T14:00:00+01:00
 - Venue: SOLICODE, Tangier, Morocco
-- City: Tangier (Tanger), Morocco
-- Format: In-person
-- Event status: Scheduled
-- Audience: General public, students, beginners, technology enthusiasts, developers and freelancers
-- Languages: French and English
+- Format: In person
 - Organizer: SOLIWAYS
-- Website: https://soli-ways.online/
+- Languages: French and English
+- Audience: General public, including high-school and university students, beginners, technology enthusiasts, developers and freelancers
+- Historical attendance: more than 1,000 people attended previous editions. This is a historical figure, not a 2027 registration or attendance count.
+- Official website: https://soli-ways.online/
 
-## What is SOLIWAYS?
+## About SOLIWAYS
 
-SOLIWAYS is the organizer and brand behind SOLIWAYS 2027, an event dedicated to computing, digital technologies and knowledge sharing. The event is designed as a space to learn, exchange experiences and practise digital skills.
+SOLIWAYS is the organizer of SOLIWAYS 2027. The event brings people together to learn about digital technologies, exchange experience and practise through workshops and a collaborative web hackathon. The official website presents SOLIWAYS as a technology and knowledge-sharing event.
 
-The official website presents SOLIWAYS 2027 as an initiative built around IT, learning and the exchange of experiences, with several days of activities covering different areas of the digital world.
+## Published programme
 
-## Mission and vision
+- 13 April: Official opening, welcome for partners and sponsors, presentation of SOLIWAYS and its programme, discussion of developments in artificial intelligence, and networking among partners. The official opening time is 14:00 Morocco time (UTC+01:00).
+- 14 April: Six workshops — web development, artificial intelligence, AI agents, cybersecurity, IT freelancing and entrepreneurship, and AI automation with n8n — plus a jobs and internships forum.
+- 15 April: Meetups, professional and participant exchanges, talks on artificial intelligence, cybersecurity sessions, and discussion of digital trends.
+- 16 April: Collaborative hackathon. Participants form teams, select ideas, design and develop prototypes, present projects to a jury, and the programme includes evaluation, selection of winning teams and awards.
 
-- Vision: make SOLIWAYS a meeting and discovery space around digital technologies.
-- Approach: learn new IT topics, exchange ideas and experiences, and put knowledge into practice through workshops and a hackathon.
-- Tagline: “La technologie au cœur de l’apprentissage et du partage.” (Technology at the heart of learning and sharing.)
+## Participation and registration
 
-## Programme
+The event is presented as open to the general public, including students, curious beginners, technology enthusiasts, developers and freelancers. The website does not state a specific prerequisite. The official registration link, participation terms and ticket price have not been published; the website says the registration link will be shared on this page closer to the event.
 
-### 13 April 2027 — Opening and digital workshops
+## Entities and relationships
 
-Official launch of SOLIWAYS 2027, welcome of participants, introduction to the event, and discovery of the main digital fields through introductory workshops.
+- SOLIWAYS: event organizer and brand, as stated on the official website.
+- SOLIWAYS 2027: the event organized by SOLIWAYS.
+- SOLICODE: event venue in Tangier and an organization shown in the website’s Partners section. Venue street address is not published.
+- Artvot: an organization shown in the website’s Partners section.
+- Sponsors: the website says sponsor information will be announced; no sponsor is named here.
 
-### 14 April 2027 — In-depth themed workshops
+The website identifies the two organizations above as partners. This summary does not infer sponsorship, endorsement, ownership or any other relationship beyond the roles stated on the site.
 
-- Web development and architecture
-- Generative artificial intelligence and prompting techniques
-- Cybersecurity and data protection
-- Digital marketing and IT freelancing
-
-### 15 April 2027 — Forum, meetups and speakers
-
-A day for networking, project discovery and sharing experiences among technology enthusiasts, learners and professionals, with talks on artificial intelligence and cybersecurity.
-
-### 16 April 2027 — Web-development hackathon
-
-A day dedicated to teamwork and building web prototypes in groups, with support from mentors and evaluation by a technical jury.
-
-## Themes
-
-- Web development: creating websites and web applications, and exploring modern digital development.
-- Artificial intelligence and prompting: uses of AI and prompt-writing techniques for working effectively with AI tools.
-- AI agents
-- Cybersecurity: digital security challenges and protection of systems, networks and data.
-- IT freelancing and entrepreneurship
-- AI automation with n8n
-
-## Who can participate?
-
-The event is open to the general public: high-school students, university students, curious beginners, technology enthusiasts, developers and freelancers who want to discover or deepen their digital skills. No specific prerequisite is stated on the official website.
-
-## Registration
-
-- Status: Coming soon.
-- Official registration URL: not yet published.
-- The website states that the registration link will be available closer to the event.
-- No ticket prices, offers, performers or confirmed speakers are published at the time of this update.
-
-## Location
-
-- Venue: SOLICODE, Tangier, Morocco.
-- The website does not publish a street address.
-
-## Organizer and partners
-
-- Organizer: SOLIWAYS (as stated on the official website).
-- Venue and listed partner: SOLICODE (https://solicode.co/).
-- Listed partner: Artvot (https://artvot.com/).
-- Sponsors: to be announced; none are named yet.
-
-## Contact
+## Contact and official sources
 
 - Email: soli-ways@soli-ways.online
 - Instagram: https://www.instagram.com/soli_ways/
-- Website: https://soli-ways.online/
-
-## Official pages
-
-- French homepage: https://soli-ways.online/
-- English homepage: https://soli-ways.online/en
+- French page (default language): https://soli-ways.online/
+- English page: https://soli-ways.online/en
 - AI-readable summary: https://soli-ways.online/llms.txt
 - Sitemap: https://soli-ways.online/sitemap.xml
+- SOLICODE website: https://solicode.co/
+- Artvot website: https://artvot.com/
 
-## Gallery
+## Content boundaries
 
-The website includes photos from previous editions, described as:
-
-- An award and certificate ceremony
-- An audience attending a previous edition
-- A team presenting a project
-
-These photos are not images of SOLIWAYS 2027.
-
-## Structured data published on the website
-
-- Organization: SOLIWAYS
-- WebSite: SOLIWAYS 2027
-- WebPage: French and English homepages
-- Event: SOLIWAYS 2027, 13–16 April 2027, SOLICODE, Tangier, Morocco
-- FAQPage: event description, dates and start time, venue, audience, activities, hackathon, registration and previous-edition attendance questions
-- BreadcrumbList: French homepage and English page hierarchy
-
-## What is not published
-
-- No confirmed speaker names or biographies
-- No sponsor names
-- No ticket prices or registration URL
-- No street address for the venue
-- No attendance figures verified outside the website
-
-## Notes
-
-- This file summarizes facts published on the official SOLIWAYS website.
-- Content is available in French and English; the French page is the default (x-default).
-- Facts are limited to information published on the official website at the time of writing.
+- No street address, registration URL, ticket price, confirmed speaker names or sponsor names are published.
+- Images in the gallery depict previous editions, not SOLIWAYS 2027.
+- The “more than 1,000” figure refers to attendance across previous editions only.
+- This file summarizes information published on the official SOLIWAYS website; details may change if the organizer updates that information.
 - Last updated: 29 November 2026.

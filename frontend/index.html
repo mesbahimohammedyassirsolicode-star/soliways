@@ -59,151 +59,204 @@
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js" integrity="sha384-iZD2X8o1Zdq0HR5H/7oa8W30WS4No+zWCKUPD7fHRay9I1Gf+C4F8sVmw7zec1wW" crossorigin="anonymous"></script>
 
   <!-- Schema.org structured data: Organization, WebSite, WebPage, Event, FAQPage -->
-  <script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://soli-ways.online/#organization",
-        "name": "SOLIWAYS",
-        "alternateName": "SOLIWAYS 2027",
-        "url": "https://soli-ways.online/",
-        "description": "SOLIWAYS organise SOLIWAYS 2027, un événement consacré à l'informatique, aux technologies numériques et au partage de connaissances à Tanger, au Maroc.",
-        "email": "soli-ways@soli-ways.online",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://soli-ways.online/assets/img/logo.png",
-          "width": 1024,
-          "height": 1024
-        },
-        "sameAs": [
-          "https://www.instagram.com/soli_ways/"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://soli-ways.online/#website",
-        "url": "https://soli-ways.online/",
-        "name": "SOLIWAYS 2027",
-        "description": "Site officiel de SOLIWAYS 2027, événement IT et hackathon web à Tanger.",
-        "inLanguage": [
-          "fr",
-          "en"
-        ],
-        "publisher": {
-          "@id": "https://soli-ways.online/#organization"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://soli-ways.online/#webpage",
-        "url": "https://soli-ways.online/",
-        "name": "SOLIWAYS 2027 | Événement IT & Hackathon Web à Tanger",
-        "description": "SOLIWAYS 2027, événement technologique à SOLICODE, Tanger, du 13 au 16 avril 2027. Ouverture le 13 avril à 14 h, heure du Maroc (UTC+01:00).",
-        "isPartOf": {
-          "@id": "https://soli-ways.online/#website"
-        },
-        "about": {
-          "@id": "https://soli-ways.online/#event"
-        },
-        "primaryImageOfPage": {
-          "@id": "https://soli-ways.online/#primaryimage"
-        },
-        "inLanguage": "fr"
-      },
-      {
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soli-ways.online/#organization",
+      "name": "SOLIWAYS",
+      "url": "https://soli-ways.online/",
+      "description": "SOLIWAYS organise SOLIWAYS 2027, un événement consacré aux technologies numériques et au partage des connaissances à Tanger, au Maroc.",
+      "email": "soli-ways@soli-ways.online",
+      "logo": {
         "@type": "ImageObject",
-        "@id": "https://soli-ways.online/#primaryimage",
-        "url": "https://soli-ways.online/assets/img/og-soliways-2027.png",
-        "width": 1200,
-        "height": 630,
-        "caption": "SOLIWAYS 2027 - Événement IT & Hackathon Web à Tanger, 13-16 avril 2027"
+        "url": "https://soli-ways.online/assets/img/logo.png",
+        "width": 1024,
+        "height": 1024
       },
-      {"@type":"Event","@id":"https://soli-ways.online/#event","name":"SOLIWAYS 2027","url":"https://soli-ways.online/","description":"SOLIWAYS 2027 est un événement de quatre jours consacré aux technologies numériques et au partage des connaissances, organisé par SOLIWAYS à SOLICODE, Tanger. Le programme publié comprend des ateliers, un forum emploi et stages, des meetups, des conférences et un hackathon web.","startDate":"2027-04-13T14:00:00+01:00","endDate":"2027-04-16","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","image":["https://soli-ways.online/assets/img/og-soliways-2027.png"],"location":{"@type":"Place","name":"SOLICODE","address":{"@type":"PostalAddress","addressLocality":"Tanger","addressCountry":"MA"}},"organizer":{"@id":"https://soli-ways.online/#organization"},"inLanguage":["fr","en"]},
-            {
-        "@type": "FAQPage",
-        "@id": "https://soli-ways.online/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Qu’est-ce que SOLIWAYS 2027 ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "SOLIWAYS 2027 est un événement de quatre jours consacré aux technologies numériques et au partage des connaissances, organisé par SOLIWAYS à SOLICODE, Tanger. Le programme publié comprend des ateliers, un forum emploi et stages, des meetups, des conférences et un hackathon web."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quand a lieu SOLIWAYS 2027 ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "SOLIWAYS 2027 se déroule du 13 au 16 avril 2027. L’ouverture officielle est prévue le 13 avril 2027 à 14 h, heure du Maroc (UTC+01:00)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Où se déroule l’événement ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "L’événement se tient à SOLICODE, à Tanger, au Maroc. L’adresse postale complète n’est pas publiée sur le site."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qui peut participer à SOLIWAYS 2027 ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "SOLIWAYS 2027 est ouvert au grand public, notamment aux lycéens, aux étudiants, aux débutants curieux, aux passionnés de technologie, aux développeurs et aux freelances."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelles activités et quels ateliers sont prévus ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Le 13 avril, le programme prévoit l’ouverture, l’accueil des partenaires et des sponsors, et des échanges autour de l’IA. Le 14 avril, six ateliers sont annoncés : développement web, intelligence artificielle, AI Agents, cybersécurité, freelance et entrepreneuriat IT, et AI Automation avec n8n, ainsi qu’un forum emploi et stages. Le 15 avril comprend des meetups et des conférences sur l’IA et la cybersécurité. Le 16 avril est consacré au hackathon web."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "En quoi consiste le hackathon web ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Le 16 avril, les participants formeront des équipes, choisiront des idées, concevront et développeront des prototypes web, puis présenteront leurs projets à un jury. Le programme prévoit l’évaluation des projets, la sélection des équipes gagnantes et une remise des prix."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Comment s’inscrire et combien coûte la participation ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Le lien officiel d’inscription et les modalités ne sont pas encore annoncés. Le site indique que le lien sera publié sur cette page à l’approche de l’événement. Aucun tarif n’est publié."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qu’est-ce qui caractérise les précédentes éditions de SOLIWAYS ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Plus de 1 000 personnes ont participé aux éditions précédentes de SOLIWAYS. Pour 2027, le programme annoncé porte sur les technologies numériques, avec des ateliers, des meetups, des conférences et un hackathon web."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://soli-ways.online/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Accueil",
-            "item": "https://soli-ways.online/"
-          }
-        ]
+      "sameAs": [
+        "https://www.instagram.com/soli_ways/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soli-ways.online/#website",
+      "url": "https://soli-ways.online/",
+      "name": "SOLIWAYS 2027",
+      "description": "Site officiel de SOLIWAYS 2027, événement IT et hackathon web à Tanger.",
+      "inLanguage": [
+        "fr",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://soli-ways.online/#organization"
       }
-    ]
-  }</script>
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soli-ways.online/#webpage",
+      "url": "https://soli-ways.online/",
+      "name": "SOLIWAYS 2027 | Événement IT & Hackathon Web à Tanger",
+      "description": "SOLIWAYS 2027, événement technologique à SOLICODE, Tanger, du 13 au 16 avril 2027. Ouverture le 13 avril à 14 h, heure du Maroc (UTC+01:00).",
+      "isPartOf": {
+        "@id": "https://soli-ways.online/#website"
+      },
+      "about": {
+        "@id": "https://soli-ways.online/#event"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://soli-ways.online/#primaryimage"
+      },
+      "inLanguage": "fr",
+      "mentions": [
+        {
+          "@id": "https://soli-ways.online/#solicode"
+        },
+        {
+          "@id": "https://soli-ways.online/#artvot"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soli-ways.online/#primaryimage",
+      "url": "https://soli-ways.online/assets/img/og-soliways-2027.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOLIWAYS 2027 - Événement IT & Hackathon Web à Tanger, 13-16 avril 2027"
+    },
+    {
+      "@type": "Event",
+      "@id": "https://soli-ways.online/#event",
+      "name": "SOLIWAYS 2027",
+      "url": "https://soli-ways.online/",
+      "description": "SOLIWAYS 2027 est un événement de quatre jours consacré aux technologies numériques et au partage des connaissances, organisé par SOLIWAYS à SOLICODE, Tanger. Le programme publié comprend des ateliers, un forum emploi et stages, des meetups, des conférences et un hackathon web.",
+      "startDate": "2027-04-13T14:00:00+01:00",
+      "endDate": "2027-04-16",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "image": [
+        "https://soli-ways.online/assets/img/og-soliways-2027.png"
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "SOLICODE",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tanger",
+          "addressCountry": "MA"
+        },
+        "sameAs": "https://solicode.co/"
+      },
+      "organizer": {
+        "@id": "https://soli-ways.online/#organization"
+      },
+      "inLanguage": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soli-ways.online/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que SOLIWAYS 2027 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SOLIWAYS 2027 est un événement de quatre jours consacré aux technologies numériques et au partage des connaissances, organisé par SOLIWAYS à SOLICODE, Tanger. Le programme publié comprend des ateliers, un forum emploi et stages, des meetups, des conférences et un hackathon web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand a lieu SOLIWAYS 2027 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SOLIWAYS 2027 se déroule du 13 au 16 avril 2027. L’ouverture officielle est prévue le 13 avril 2027 à 14 h, heure du Maroc (UTC+01:00)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où se déroule l’événement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’événement se tient à SOLICODE, à Tanger, au Maroc. L’adresse postale complète n’est pas publiée sur le site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qui peut participer à SOLIWAYS 2027 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SOLIWAYS 2027 est ouvert au grand public, notamment aux lycéens, aux étudiants, aux débutants curieux, aux passionnés de technologie, aux développeurs et aux freelances."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles activités et quels ateliers sont prévus ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le 13 avril, le programme prévoit l’ouverture, l’accueil des partenaires et des sponsors, et des échanges autour de l’IA. Le 14 avril, six ateliers sont annoncés : développement web, intelligence artificielle, AI Agents, cybersécurité, freelance et entrepreneuriat IT, et AI Automation avec n8n, ainsi qu’un forum emploi et stages. Le 15 avril comprend des meetups et des conférences sur l’IA et la cybersécurité. Le 16 avril est consacré au hackathon web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "En quoi consiste le hackathon web ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le 16 avril, les participants formeront des équipes, choisiront des idées, concevront et développeront des prototypes web, puis présenteront leurs projets à un jury. Le programme prévoit l’évaluation des projets, la sélection des équipes gagnantes et une remise des prix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment s’inscrire et combien coûte la participation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le lien officiel d’inscription et les modalités ne sont pas encore annoncés. Le site indique que le lien sera publié sur cette page à l’approche de l’événement. Aucun tarif n’est publié."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qui caractérise les précédentes éditions de SOLIWAYS ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plus de 1 000 personnes ont participé aux éditions précédentes de SOLIWAYS. Pour 2027, le programme annoncé porte sur les technologies numériques, avec des ateliers, des meetups, des conférences et un hackathon web."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soli-ways.online/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://soli-ways.online/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://soli-ways.online/#solicode",
+      "name": "SOLICODE",
+      "url": "https://solicode.co/",
+      "description": "Une organisation présentée dans la section Partenaires de SOLIWAYS 2027 et le lieu de l’événement à Tanger, au Maroc."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://soli-ways.online/#artvot",
+      "name": "Artvot",
+      "url": "https://artvot.com/",
+      "description": "Une organisation présentée dans la section Partenaires de SOLIWAYS 2027."
+    }
+  ]
+}
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QK51GKPKLK"></script>
   <script>

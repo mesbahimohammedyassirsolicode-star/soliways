@@ -121,11 +121,20 @@ for (const page of pages) {
     }
     if (page.breadcrumb) check(types.includes('BreadcrumbList'), `${label}: JSON-LD missing BreadcrumbList`);
     const event = graph.find((node) => node['@type'] === 'Event');
+    const organization = graph.find((node) => node['@id'] === 'https://soli-ways.online/#organization');
+    const schemaPage = graph.find((node) => node['@type'] === 'WebPage');
     check(event && event.startDate && event.endDate, `${label}: Event needs startDate and endDate`);
     check(event && event.startDate === page.startDate, `${label}: Event startDate must be ${page.startDate}`);
     check(event && event.endDate === page.endDate, `${label}: Event endDate must not include an unconfirmed time`);
     check(event && event.location && event.location.address, `${label}: Event needs a location address`);
     check(event && event.location && event.location.name === 'SOLICODE', `${label}: Event venue must be SOLICODE`);
+    check(event && event.organizer && event.organizer['@id'] === 'https://soli-ways.online/#organization', `${label}: Event organizer must resolve to SOLIWAYS`);
+    check(event && event.location && event.location.sameAs === 'https://solicode.co/', `${label}: Event venue must resolve to the verified SOLICODE website`);
+    check(organization && !organization.alternateName, `${label}: Event name must not be represented as an alternate name of the SOLIWAYS organization`);
+    const mentions = (schemaPage && schemaPage.mentions || []).map((entity) => entity['@id']);
+    check(mentions.includes('https://soli-ways.online/#solicode') && mentions.includes('https://soli-ways.online/#artvot'), `${label}: WebPage must reference the listed partner entities`);
+    check(graph.some((node) => node['@id'] === 'https://soli-ways.online/#solicode' && node.url === 'https://solicode.co/'), `${label}: SOLICODE entity is missing its verified website`);
+    check(graph.some((node) => node['@id'] === 'https://soli-ways.online/#artvot' && node.url === 'https://artvot.com/'), `${label}: Artvot entity is missing its verified website`);
 
     const faq = graph.find((node) => node['@type'] === 'FAQPage');
     check(faq && Array.isArray(faq.mainEntity) && faq.mainEntity.length === 8, `${label}: FAQPage must contain the 8 visible event questions`);
