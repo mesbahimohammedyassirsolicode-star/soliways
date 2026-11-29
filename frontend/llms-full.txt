@@ -129,4 +129,4 @@ These photos are not images of SOLIWAYS 2027.
 - This file summarizes facts published on the official SOLIWAYS website.
 - Content is available in French and English; the French page is the default (x-default).
 - Facts are limited to information published on the official website at the time of writing.
-- Last updated: 30 October 2026.
+- Last updated: 29 November 2026.

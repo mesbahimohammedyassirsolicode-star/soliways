@@ -104,11 +104,11 @@ npm run watch:css
    - Lockup horizontal adapté pour navbar sombre (`logo-nav-dark.png`).
    - Présentation 3D immersive dans la section À propos (`logo-darkmode.png`).
 2. **Compte à Rebours en Direct** :
-   - Décompte précis calculé dynamiquement jusqu'au **13 avril 2027 à 09:00**.
+   - Décompte précis calculé dynamiquement jusqu'au **13 avril 2027 à 14:00**.
 3. **Programme Interactif sur 4 Jours** :
    - Sélecteur d'onglets instantané (Jour 1 Ouverture, Jour 2 Ateliers, Jour 3 Forum & Speakers, Jour 4 Hackathon Web).
-4. **5 Thématiques Tech Détaillées** :
-   - Développement Web, IA & Prompting, Cybersécurité, Marketing Digital, Freelance.
+4. **6 thématiques Tech Détaillées** :
+   - Développement Web, IA & Prompting, AI Agents, Cybersécurité, Freelance & Entrepreneuriat IT, AI Automation avec n8n.
 5. **Modale d'Alerte & Inscriptions** :
    - Fenêtre pop-in avec validation de format email et message de confirmation.
 6. **Accessibilité & Audit SEO** :

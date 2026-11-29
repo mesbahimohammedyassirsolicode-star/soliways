@@ -40,7 +40,7 @@
   - CTA Button Pair:
     - Primary: "Découvrir le programme" (scrolls to `#programme` with icon arrow).
     - Secondary: "À propos de SOLIWAY" (scrolls to `#a-propos`).
-- **Bottom**: High-impact stats bar (+1000 participants, 4 jours immersifs, 5 thématiques clés, 1 Hackathon web).
+- **Bottom**: High-impact stats bar (+1000 participants, 4 jours immersifs, 6 thématiques clés, 1 Hackathon web).
 - **States**: Live countdown ticking; responsive stack on mobile.
 
 #### Zone 3: About SOLIWAY (Organism: `AboutSection`)

@@ -87,4 +87,4 @@ The event is open to the general public: high-school students, university studen
 - This file summarizes facts published on the official SOLIWAYS website.
 - Content is available in French and English; the French page is the default (`x-default`).
 - Photos in the gallery show previous editions, not SOLIWAYS 2027.
-- Last updated: 30 October 2026.
+- Last updated: 29 November 2026.
