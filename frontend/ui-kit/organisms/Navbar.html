@@ -23,78 +23,72 @@
       }
     }
   </script>
-  <style>[x-cloak]{display:none !important}</style>
+  <style>[x-cloak]{display:none !important}/* SOLIWAYS horizontal navigation */
+.soli-topbar{position:fixed;inset:0 0 auto;z-index:50;height:70px;border-bottom:1px solid rgba(148,163,184,.16);background:rgba(15,23,42,.94);backdrop-filter:blur(18px);}
+.soli-topbar-inner{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;max-width:1240px;height:70px;margin:0 auto;padding:0 1.25rem;}
+.soli-brand{display:flex;flex:0 0 auto;align-items:center;border-radius:6px;}
+.soli-brand img{display:block;width:auto;height:40px;max-width:160px;object-fit:contain;}
+.soli-navigation{position:fixed;top:70px;right:0;left:0;z-index:55;display:flex;max-height:calc(100dvh - 70px);flex-direction:column;gap:1rem;overflow-y:auto;border-bottom:1px solid rgba(148,163,184,.2);background:rgba(15,23,42,.98);padding:1rem 1.25rem 1.25rem;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease;visibility:hidden;}
+.soli-navigation.is-open{opacity:1;pointer-events:auto;transform:translateY(0);visibility:visible;}
+.soli-nav-overlay{position:fixed;inset:70px 0 0;z-index:40;border:0;background:rgba(2,6,16,.62);backdrop-filter:blur(2px);}
+.soli-nav-links{display:flex;flex-direction:column;gap:3px;}
+.soli-nav-link{display:flex;min-height:42px;align-items:center;border-radius:8px;padding:0 12px;color:#cbd5e1;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .18s ease,background-color .18s ease;}
+.soli-nav-link:hover,.soli-nav-link.is-active{background:rgba(37,166,172,.1);color:#65d7dd;}
+.soli-nav-link.is-active{box-shadow:inset 2px 0 #25a6ac;}
+.soli-nav-actions{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(148,163,184,.16);padding-top:14px;}
+.soli-language{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:12px;font-weight:600;}
+.soli-language-link{color:#cbd5e1;text-decoration:none;transition:color .18s ease;}.soli-language-link:hover{color:#65d7dd;}
+.soli-language-current{color:#65d7dd;}
+.soli-registration{display:flex;min-height:40px;align-items:center;justify-content:center;gap:9px;border-radius:11px;background:#25a6ac;padding:0 16px;color:white;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 0 20px -8px rgba(37,166,172,.65);transition:background-color .18s ease,transform .18s ease;}
+.soli-registration:hover{transform:translateY(-1px);background:#1e878c;}
+.soli-registration svg{width:15px;height:15px;flex:none;}
+.soli-menu-toggle{display:inline-flex;width:42px;height:42px;flex:none;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.05);color:#e2e8f0;}
+.soli-menu-toggle svg{width:21px;height:21px;}
+@media(min-width:1200px){
+ .soli-topbar-inner{gap:1.25rem;padding:0 1.5rem;}
+ .soli-navigation{position:static;z-index:auto;display:flex;max-height:none;flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:1rem;overflow:visible;border:0;background:transparent;padding:0;opacity:1;pointer-events:auto;transform:none;transition:none;visibility:visible;}
+ .soli-nav-links{min-width:0;flex:1;flex-direction:row;align-items:center;justify-content:center;gap:clamp(9px,1vw,16px);}
+ .soli-nav-link{min-height:42px;border-radius:0;padding:0;color:#cbd5e1;font-size:12px;font-weight:500;}
+ .soli-nav-link:hover,.soli-nav-link.is-active{background:transparent;color:#f8fafc;}
+ .soli-nav-link.is-active{box-shadow:inset 0 -2px #25a6ac;}
+ .soli-nav-actions{flex:none;flex-direction:row;align-items:center;gap:1.25rem;border:0;padding:0;}
+ .soli-language{gap:10px;white-space:nowrap;}
+ .soli-registration{min-height:38px;border-radius:11px;padding:0 16px;}
+ .soli-menu-toggle,.soli-nav-overlay{display:none!important;}
+}
+@media(max-width:360px){.soli-topbar-inner{padding-right:1rem;padding-left:1rem;}.soli-brand img{height:36px;max-width:148px;}}
+@media(prefers-reduced-motion:reduce){.soli-navigation,.soli-nav-link,.soli-registration{transition:none;}}
+</style>
 </head>
 <body class="bg-[#0b101c] text-white font-sans antialiased">
 
-  <!-- Navbar Component with Official SOLIWAYS Logo & Alpine.js Mobile Drawer -->
-  <nav x-data="{ mobileOpen: false, scrolled: false }"
-       @scroll.window="scrolled = (window.pageYOffset > 20)"
-       :class="scrolled ? 'bg-dark/95 border-b border-dark-border shadow-2xl backdrop-blur-md' : 'bg-transparent border-b border-white/5'"
-       class="sticky top-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 sm:px-12 h-20 flex items-center justify-between">
-      
-      <!-- Official Logo Brand -->
-      <a href="#accueil" class="flex items-center gap-3 group">
-        <img src="/assets/img/logo-nav-dark.png" alt="Soliways Logo" class="h-10 w-auto group-hover:scale-105 transition duration-300 drop-shadow-[0_0_12px_rgba(37,166,172,0.4)]">
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#accueil" class="hover:text-primary transition duration-200">Accueil</a>
-        <a href="#a-propos" class="hover:text-primary transition duration-200">À propos</a>
-        <a href="#programme" class="hover:text-primary transition duration-200">Programme</a>
-        <a href="#thematiques" class="hover:text-primary transition duration-200">Thématiques</a>
-        <a href="#equipe" class="hover:text-primary transition duration-200">Équipe</a>
-        <a href="#pratique" class="hover:text-primary transition duration-200">Infos pratiques</a>
-      </div>
-
-      <!-- Action Button & Mobile Toggle -->
-      <div class="flex items-center gap-4">
-        <a href="#inscriptions" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-heading font-semibold text-xs text-white bg-primary hover:bg-primary-hover active:scale-[0.98] transition shadow-glow-primary">
-          <span>Inscriptions bientôt</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-
-        <!-- Mobile Hamburger Button -->
-        <button @click="mobileOpen = !mobileOpen"
-                class="md:hidden p-2 rounded-xl bg-dark-surface border border-dark-border text-slate-300 hover:text-white"
-                aria-label="Menu principal">
-          <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg x-cloak x-show="mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Mobile Slide-over Drawer -->
-    <div x-cloak x-show="mobileOpen"
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 -translate-y-4"
-         x-transition:enter-end="opacity-100 translate-y-0"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 translate-y-0"
-         x-transition:leave-end="opacity-0 -translate-y-4"
-         class="md:hidden border-b border-dark-border bg-dark/98 backdrop-blur-xl px-6 py-6 space-y-4 shadow-2xl">
-      <div class="flex flex-col space-y-3 text-base font-medium">
-        <a @click="mobileOpen = false" href="#accueil" class="px-3 py-2 rounded-lg hover:bg-dark-surface text-slate-200 hover:text-primary">Accueil</a>
-        <a @click="mobileOpen = false" href="#a-propos" class="px-3 py-2 rounded-lg hover:bg-dark-surface text-slate-200 hover:text-primary">À propos</a>
-        <a @click="mobileOpen = false" href="#programme" class="px-3 py-2 rounded-lg hover:bg-dark-surface text-slate-200 hover:text-primary">Programme</a>
-        <a @click="mobileOpen = false" href="#thematiques" class="px-3 py-2 rounded-lg hover:bg-dark-surface text-slate-200 hover:text-primary">Thématiques</a>
-        <a @click="mobileOpen = false" href="#equipe" class="px-3 py-2 rounded-lg hover:bg-dark-surface text-slate-200 hover:text-primary">Équipe</a>
-        <a @click="mobileOpen = false" href="#pratique" class="px-3 py-2 rounded-lg hover:bg-dark-surface text-slate-200 hover:text-primary">Infos pratiques</a>
-      </div>
-      <div class="pt-2 border-t border-dark-border">
-        <a @click="mobileOpen = false" href="#inscriptions" class="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-heading font-semibold text-sm text-white bg-primary hover:bg-primary-hover shadow-glow-primary">
-          <span>Inscriptions bientôt disponibles</span>
-        </a>
+  <!-- Responsive SOLIWAYS navigation preview -->
+  <header x-data="{ mobileOpen:false, activeSection:'accueil', closeMobile(){ this.mobileOpen=false; document.body.style.overflow=''; } }" @keydown.escape.window="closeMobile()" class="relative z-50">
+    <button x-cloak x-show="mobileOpen" x-transition.opacity @click="closeMobile()" class="soli-nav-overlay" aria-label="Fermer le menu de navigation" tabindex="-1"></button>
+    <div class="soli-topbar">
+      <div class="soli-topbar-inner">
+        <a href="#accueil" @click="closeMobile()" class="soli-brand" aria-label="SOLIWAYS 2027, Accueil"><img src="/assets/img/logo-nav-dark.png" alt="SOLIWAYS" width="193" height="48"></a>
+        <nav id="site-navigation" class="soli-navigation" :class="mobileOpen ? 'is-open' : ''" aria-label="Main navigation">
+          <div class="soli-nav-links">            <a @click="closeMobile()" href="#accueil" class="soli-nav-link" :class="activeSection === 'accueil' ? 'is-active' : ''" :aria-current="activeSection === 'accueil' ? 'location' : null">Accueil</a>
+            <a @click="closeMobile()" href="#a-propos" class="soli-nav-link" :class="activeSection === 'a-propos' ? 'is-active' : ''" :aria-current="activeSection === 'a-propos' ? 'location' : null">&#192; propos</a>
+            <a @click="closeMobile()" href="#programme" class="soli-nav-link" :class="activeSection === 'programme' ? 'is-active' : ''" :aria-current="activeSection === 'programme' ? 'location' : null">Programme</a>
+            <a @click="closeMobile()" href="#thematiques" class="soli-nav-link" :class="activeSection === 'thematiques' ? 'is-active' : ''" :aria-current="activeSection === 'thematiques' ? 'location' : null">Th&#233;matiques</a>
+            <a @click="closeMobile()" href="#equipe" class="soli-nav-link" :class="activeSection === 'equipe' ? 'is-active' : ''" :aria-current="activeSection === 'equipe' ? 'location' : null">&#201;quipe</a>
+            <a @click="closeMobile()" href="#pourquoi-participer" class="soli-nav-link" :class="activeSection === 'pourquoi-participer' ? 'is-active' : ''" :aria-current="activeSection === 'pourquoi-participer' ? 'location' : null">Pourquoi participer</a>
+            <a @click="closeMobile()" href="#pratique" class="soli-nav-link" :class="activeSection === 'pratique' ? 'is-active' : ''" :aria-current="activeSection === 'pratique' ? 'location' : null">Infos pratiques</a>
+            <a @click="closeMobile()" href="#partenaires" class="soli-nav-link" :class="activeSection === 'partenaires' ? 'is-active' : ''" :aria-current="activeSection === 'partenaires' ? 'location' : null">Partenaires</a>
+          </div>
+          <div class="soli-nav-actions">
+            <div class="soli-language" aria-label="Language"><span class="soli-language-current" aria-current="page">FR</span><span class="soli-language-divider" aria-hidden="true">|</span><a @click="closeMobile()" href="/en.html" class="soli-language-link">EN</a></div>
+            <a @click="closeMobile()" href="#inscriptions" class="soli-registration"><span>Inscriptions bient&#244;t</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </nav>
+        <button @click="mobileOpen = !mobileOpen" class="soli-menu-toggle" aria-label="Ouvrir le menu de navigation" :aria-expanded="mobileOpen ? 'true' : 'false'" aria-controls="site-navigation"><svg x-show="!mobileOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg><svg x-cloak x-show="mobileOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
-  </nav>
-
-  <div class="p-12 text-center text-slate-500 text-xs">
-    [Navbar preview with adapted official SOLIWAYS logo]
-  </div>
-
+  </header>
+  <main class="flex min-h-screen items-center justify-center px-6 pt-24 text-center">
+    <div><p class="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-primary">SOLIWAYS 2027</p><h1 class="font-heading text-3xl font-extrabold text-white sm:text-5xl">Une navigation claire,<br><span class="text-primary">sur tous les &#233;crans.</span></h1><p class="mt-4 text-sm text-slate-400">Aper&#231;u du menu responsive</p></div>
+  </main>
 </body>
 </html>

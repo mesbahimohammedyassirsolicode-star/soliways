@@ -8,15 +8,41 @@ document.addEventListener('alpine:init', () => {
   Alpine.data('navbar', () => ({
     mobileOpen: false,
     scrolled: false,
+    activeSection: window.location.hash.slice(1) || '',
     init() {
       this.checkScroll();
-      window.addEventListener('scroll', () => this.checkScroll());
+      this.handleScroll = () => this.checkScroll();
+      window.addEventListener('scroll', this.handleScroll, { passive: true });
+      this.sectionObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) this.activeSection = visible.target.id;
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+      document.querySelectorAll('main section[id]').forEach((section) => this.sectionObserver.observe(section));
+      window.addEventListener('hashchange', () => { this.activeSection = window.location.hash.slice(1); });
+      this.handleResize = () => {
+        if (window.innerWidth >= 1200) {
+          this.closeMobile();
+          document.body.style.overflow = '';
+        }
+      };
+      window.addEventListener('resize', this.handleResize);
+      this.$watch('mobileOpen', (isOpen) => {
+        document.body.style.overflow = isOpen && window.innerWidth < 1200 ? 'hidden' : '';
+      });
+      this.handleResize();
     },
     checkScroll() {
       this.scrolled = window.pageYOffset > 20;
     },
     closeMobile() {
       this.mobileOpen = false;
+      document.body.style.overflow = '';
+    },
+    destroy() {
+      window.removeEventListener('resize', this.handleResize);
+      window.removeEventListener('scroll', this.handleScroll);
+      this.sectionObserver?.disconnect();
+      document.body.style.overflow = '';
     }
   }));
 

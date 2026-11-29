@@ -25,3 +25,39 @@
     }
   }
 }
+
+/* SOLIWAYS horizontal navigation */
+.soli-topbar{position:fixed;inset:0 0 auto;z-index:50;height:70px;border-bottom:1px solid rgba(148,163,184,.16);background:rgba(15,23,42,.94);backdrop-filter:blur(18px);}
+.soli-topbar-inner{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;max-width:1240px;height:70px;margin:0 auto;padding:0 1.25rem;}
+.soli-brand{display:flex;flex:0 0 auto;align-items:center;border-radius:6px;}
+.soli-brand img{display:block;width:auto;height:40px;max-width:160px;object-fit:contain;}
+.soli-navigation{position:fixed;top:70px;right:0;left:0;z-index:55;display:flex;max-height:calc(100dvh - 70px);flex-direction:column;gap:1rem;overflow-y:auto;border-bottom:1px solid rgba(148,163,184,.2);background:rgba(15,23,42,.98);padding:1rem 1.25rem 1.25rem;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease;visibility:hidden;}
+.soli-navigation.is-open{opacity:1;pointer-events:auto;transform:translateY(0);visibility:visible;}
+.soli-nav-overlay{position:fixed;inset:70px 0 0;z-index:40;border:0;background:rgba(2,6,16,.62);backdrop-filter:blur(2px);}
+.soli-nav-links{display:flex;flex-direction:column;gap:3px;}
+.soli-nav-link{display:flex;min-height:42px;align-items:center;border-radius:8px;padding:0 12px;color:#cbd5e1;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .18s ease,background-color .18s ease;}
+.soli-nav-link:hover,.soli-nav-link.is-active{background:rgba(37,166,172,.1);color:#65d7dd;}
+.soli-nav-link.is-active{box-shadow:inset 2px 0 #25a6ac;}
+.soli-nav-actions{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(148,163,184,.16);padding-top:14px;}
+.soli-language{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:12px;font-weight:600;}
+.soli-language-link{color:#cbd5e1;text-decoration:none;transition:color .18s ease;}.soli-language-link:hover{color:#65d7dd;}
+.soli-language-current{color:#65d7dd;}.soli-language-divider{color:#475569;}
+.soli-registration{display:flex;min-height:40px;align-items:center;justify-content:center;gap:9px;border-radius:11px;background:#25a6ac;padding:0 16px;color:white;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 0 20px -8px rgba(37,166,172,.65);transition:background-color .18s ease,transform .18s ease;}
+.soli-registration:hover{transform:translateY(-1px);background:#1e878c;}
+.soli-registration svg{width:15px;height:15px;flex:none;}
+.soli-menu-toggle{display:inline-flex;width:42px;height:42px;flex:none;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.05);color:#e2e8f0;}
+.soli-menu-toggle svg{width:21px;height:21px;}
+@media(min-width:1200px){
+ .soli-topbar-inner{gap:1.25rem;padding:0 1.5rem;}
+ .soli-navigation{position:static;z-index:auto;display:flex;max-height:none;flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:1rem;overflow:visible;border:0;background:transparent;padding:0;opacity:1;pointer-events:auto;transform:none;transition:none;visibility:visible;}
+ .soli-nav-links{min-width:0;flex:1;flex-direction:row;align-items:center;justify-content:center;gap:clamp(9px,1vw,16px);}
+ .soli-nav-link{min-height:42px;border-radius:0;padding:0;color:#cbd5e1;font-size:12px;font-weight:500;}
+ .soli-nav-link:hover,.soli-nav-link.is-active{background:transparent;color:#f8fafc;}
+ .soli-nav-link.is-active{box-shadow:inset 0 -2px #25a6ac;}
+ .soli-nav-actions{flex:none;flex-direction:row;align-items:center;gap:1.25rem;border:0;padding:0;}
+ .soli-language{gap:10px;white-space:nowrap;}
+ .soli-registration{min-height:38px;border-radius:11px;padding:0 16px;}
+ .soli-menu-toggle,.soli-nav-overlay{display:none!important;}
+}
+@media(max-width:360px){.soli-topbar-inner{padding-right:1rem;padding-left:1rem;}.soli-brand img{height:36px;max-width:148px;}}
+@media(prefers-reduced-motion:reduce){.soli-navigation,.soli-nav-link,.soli-registration{transition:none;}}
