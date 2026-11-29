@@ -22,6 +22,8 @@ const pages = [
     lang: 'fr',
     canonical: 'https://soli-ways.online/',
     ogUrl: 'https://soli-ways.online/',
+    startDate: '2027-04-13T14:00:00+01:00',
+    endDate: '2027-04-16',
     breadcrumb: false
   },
   {
@@ -29,6 +31,8 @@ const pages = [
     lang: 'en',
     canonical: 'https://soli-ways.online/en',
     ogUrl: 'https://soli-ways.online/en',
+    startDate: '2027-04-13T14:00:00+01:00',
+    endDate: '2027-04-16',
     breadcrumb: true
   }
 ];
@@ -82,7 +86,10 @@ for (const page of pages) {
     if (page.breadcrumb) check(types.includes('BreadcrumbList'), `${label}: JSON-LD missing BreadcrumbList`);
     const event = (data['@graph'] || []).find((node) => node['@type'] === 'Event');
     check(event && event.startDate && event.endDate, `${label}: Event needs startDate and endDate`);
+    check(event && event.startDate === page.startDate, `${label}: Event startDate must be ${page.startDate}`);
+    check(event && event.endDate === page.endDate, `${label}: Event endDate must not include an unconfirmed time`);
     check(event && event.location && event.location.address, `${label}: Event needs a location address`);
+    check(event && event.location && event.location.name === 'SOLICODE', `${label}: Event venue must be SOLICODE`);
   }
 
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
@@ -142,10 +149,17 @@ check(lastmods.length === 2 && lastmods.every((date) => date <= today), `sitemap
 // --- llms.txt -------------------------------------------------------------
 const llms = read('llms.txt');
 check(/^# SOLIWAYS 2027/m.test(llms), 'llms.txt: missing H1');
+check(llms.includes('14:00 Morocco time (UTC+01:00)'), 'llms.txt: missing official event start time');
+check(llms.includes('more than 1,000 people attended previous editions'), 'llms.txt: missing historical attendance context');
 check(llms.includes('soli-ways@soli-ways.online'), 'llms.txt: missing contact email');
 check(llms.includes('https://www.instagram.com/soli_ways/'), 'llms.txt: missing Instagram');
 check(llms.includes('https://soli-ways.online/en'), 'llms.txt: missing English page');
 check(!/^\s*MUST|TBD|TODO/im.test(llms), 'llms.txt: contains placeholder text');
+
+const llmsFull = read('llms-full.txt');
+check(llmsFull.includes('2027-04-13T14:00:00+01:00'), 'llms-full.txt: incorrect or missing event start');
+check(llmsFull.includes('more than 1,000 people attended previous editions'), 'llms-full.txt: missing historical attendance context');
+check(!llmsFull.includes('2027-04-13T09:00:00') && !llmsFull.includes('2027-04-16T18:00:00'), 'llms-full.txt: contains unconfirmed event times');
 
 // --- OG image -------------------------------------------------------------
 const ogPath = path.join(frontend, 'assets', 'img', 'og-soliways-2027.png');

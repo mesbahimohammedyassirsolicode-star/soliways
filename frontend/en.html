@@ -8,7 +8,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>SOLIWAYS 2027 | IT Event & Web Hackathon in Tangier</title>
   <meta name="title" content="SOLIWAYS 2027 | IT Event & Web Hackathon in Tangier">
-  <meta name="description" content="Discover SOLIWAYS 2027, a leading tech event organized by SOLIWAYS in Tangier from April 13–16, 2027: AI workshops, web, cybersecurity, and hackathon.">
+  <meta name="description" content="SOLIWAYS 2027: a four-day tech event at SOLICODE, Tangier, April 13-16. Opens April 13 at 14:00 Morocco time (+01:00), with workshops and a web hackathon.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://soli-ways.online/en">
 
@@ -95,7 +95,7 @@
         "@id": "https://soli-ways.online/en#webpage",
         "url": "https://soli-ways.online/en",
         "name": "SOLIWAYS 2027 | IT Event & Web Hackathon in Tangier",
-        "description": "Discover SOLIWAYS 2027, a leading tech event organized by SOLIWAYS in Tangier from April 13–16, 2027: AI workshops, web, cybersecurity, and hackathon.",
+        "description": "SOLIWAYS 2027: a four-day tech event at SOLICODE, Tangier, April 13-16. Opens April 13 at 14:00 Morocco time (+01:00), with workshops and a web hackathon.",
         "isPartOf": {
           "@id": "https://soli-ways.online/#website"
         },
@@ -142,8 +142,8 @@
         "name": "SOLIWAYS 2027",
         "url": "https://soli-ways.online/en",
         "description": "Four days to explore digital technologies, share experiences, and bring ideas to life. Event organized by SOLIWAYS.",
-        "startDate": "2027-04-13T09:00:00+01:00",
-        "endDate": "2027-04-16T18:00:00+01:00",
+        "startDate": "2027-04-13T14:00:00+01:00",
+        "endDate": "2027-04-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "image": [
@@ -241,7 +241,7 @@
             <a @click="closeMobile()" href="#partners" class="soli-nav-link" :class="activeSection === 'partners' ? 'is-active' : ''" :aria-current="activeSection === 'partners' ? 'location' : null">Partners</a>
           </div>
           <div class="soli-nav-actions">
-            <div class="soli-language" aria-label="Language"><a @click="closeMobile()" href="/index.html" class="soli-language-link">FR</a><span class="soli-language-divider" aria-hidden="true">|</span><span class="soli-language-current" aria-current="page">EN</span></div>
+            <div class="soli-language" aria-label="Language"><a @click="closeMobile()" href="/" class="soli-language-link">FR</a><span class="soli-language-divider" aria-hidden="true">|</span><span class="soli-language-current" aria-current="page">EN</span></div>
             <a @click="closeMobile()" href="#registration" class="soli-registration"><span>Registrations soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
           </div>
         </nav>
@@ -269,9 +269,7 @@
               Learn. Share. Create.
             </span>
           </h1>
-          <p class="text-slate-300 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mx-auto pt-2">
-            Four days to explore digital technologies, share experiences, and bring ideas to life at the heart of the IT world.
-          </p>
+          <p class="text-slate-300 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mx-auto pt-2">SOLIWAYS 2027 takes place at SOLICODE in Tangier, April 13-16, 2027. The event opens April 13 at 14:00 Morocco time (UTC+01:00), with four days of workshops, meetups and a web hackathon.</p>
         </div>
         <div class="max-w-xl mx-auto pt-4" x-data="countdown">
           <div class="grid grid-cols-4 gap-3 sm:gap-4 p-4 rounded-3xl bg-dark-surface/80 border border-dark-border shadow-card-dark backdrop-blur">
@@ -294,7 +292,7 @@
           <div class="grid grid-cols-2 xl:grid-cols-4 p-4 sm:p-6 lg:p-8 rounded-3xl bg-dark-surface/60 border border-dark-border backdrop-blur">
             <div class="text-center p-3 sm:p-5">
               <div class="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight" data-count-up="1000" data-count-prefix="+">+1000</div>
-              <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-1">Participants</div>
+              <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-1">Attendees at previous editions</div>
             </div>
             <div class="text-center p-3 sm:p-5 border-l border-dark-border/60">
               <div class="font-heading font-black text-2xl sm:text-3xl text-primary tracking-tight" data-count-up="4" data-count-suffix=" Days">4 Days</div>
@@ -598,7 +596,7 @@
                 <span>Who can participate?</span>
                 <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 1 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </button>
-              <div x-cloak x-show="activeAccordion === 1" x-collapse id="en-faq-panel-1" role="region" aria-labelledby="en-faq-trigger-1" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The event is open to the general public: students, curious beginners, tech enthusiasts, developers, and freelancers.</div>
+              <div x-cloak x-show="activeAccordion === 1" id="en-faq-panel-1" role="region" aria-labelledby="en-faq-trigger-1" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The event is open to the general public: students, curious beginners, tech enthusiasts, developers, and freelancers.</div>
             </div>
             <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
               <button @click="toggle(2)"
@@ -609,7 +607,7 @@
                 <span>How to register for workshops and the hackathon?</span>
                 <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 2 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </button>
-              <div x-cloak x-show="activeAccordion === 2" x-collapse id="en-faq-panel-2" role="region" aria-labelledby="en-faq-trigger-2" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The registration link will be available closer to the event on this page.</div>
+              <div x-cloak x-show="activeAccordion === 2" id="en-faq-panel-2" role="region" aria-labelledby="en-faq-trigger-2" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The registration link will be available closer to the event on this page.</div>
             </div>
             <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
               <button @click="toggle(3)"
@@ -620,7 +618,7 @@
                 <span>What is planned for the Day 4 hackathon?</span>
                 <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 3 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </button>
-              <div x-cloak x-show="activeAccordion === 3" x-collapse id="en-faq-panel-3" role="region" aria-labelledby="en-faq-trigger-3" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">Day 4 (April 16, 2027) is dedicated to teamwork and building web prototypes in groups, with support from mentors and evaluation by a technical jury.</div>
+              <div x-cloak x-show="activeAccordion === 3" id="en-faq-panel-3" role="region" aria-labelledby="en-faq-trigger-3" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">Day 4 (April 16, 2027) is dedicated to teamwork and building web prototypes in groups, with support from mentors and evaluation by a technical jury.</div>
             </div>
           </div>
         </div>

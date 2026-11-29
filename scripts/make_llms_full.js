@@ -3,15 +3,16 @@ const path = require('path');
 const out = path.join(__dirname, '..', 'frontend', 'llms-full.txt');
 const content = `# SOLIWAYS 2027 — Full AI-readable content
 
-> SOLIWAYS 2027 is a four-day technology event in Tangier, Morocco, organized by SOLIWAYS and held at SOLICODE from 13 to 16 April 2027. It combines workshops, a forum, meetups, speaker talks and a web-development hackathon around web development, artificial intelligence, cybersecurity, digital marketing and IT freelancing.
+> SOLIWAYS 2027 is a four-day technology event in Tangier, Morocco, organized by SOLIWAYS and held at SOLICODE from 13 to 16 April 2027; opening is April 13 at 14:00 Morocco time (UTC+01:00). It combines workshops, a forum, meetups, speaker talks and a web-development hackathon around web development, artificial intelligence, AI agents, AI automation with n8n, cybersecurity, digital marketing and IT freelancing.
 
 ## Event facts
 
 - Official name: SOLIWAYS 2027
 - Edition: 2027
+- Historical attendance: more than 1,000 people attended previous editions
 - Type: Technology event (workshops, talks, meetups, forum, hackathon)
-- Start: 2027-04-13T09:00:00+01:00
-- End: 2027-04-16T18:00:00+01:00
+- Start: 2027-04-13T14:00:00+01:00
+- End date: 2027-04-16 (end time not published)
 - Venue: SOLICODE, Tangier, Morocco
 - City: Tangier (Tanger), Morocco
 - Format: In-person
@@ -58,9 +59,10 @@ A day dedicated to teamwork and building web prototypes in groups, with support 
 
 - Web development: creating websites and web applications, and exploring modern digital development.
 - Artificial intelligence and prompting: uses of AI and prompt-writing techniques for working effectively with AI tools.
+- AI agents
 - Cybersecurity: digital security challenges and protection of systems, networks and data.
-- Digital marketing: digital communication channels and practices for building an online presence.
-- Freelancing and IT entrepreneurship: independent work, client management and building a professional activity in the digital sector.
+- IT freelancing and entrepreneurship
+- AI automation with n8n
 
 ## Who can participate?
 
