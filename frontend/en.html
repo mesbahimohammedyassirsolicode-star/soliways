@@ -136,59 +136,73 @@
           }
         ]
       },
-      {
-        "@type": "Event",
-        "@id": "https://soli-ways.online/#event",
-        "name": "SOLIWAYS 2027",
-        "url": "https://soli-ways.online/en",
-        "description": "Four days to explore digital technologies, share experiences, and bring ideas to life. Event organized by SOLIWAYS.",
-        "startDate": "2027-04-13T14:00:00+01:00",
-        "endDate": "2027-04-16",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "image": [
-          "https://soli-ways.online/assets/img/og-soliways-2027.png"
-        ],
-        "location": {
-          "@type": "Place",
-          "name": "SOLICODE",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Tangier",
-            "addressCountry": "MA"
-          }
-        },
-        "organizer": {
-          "@id": "https://soli-ways.online/#organization"
-        },
-        "inLanguage": ["fr", "en"]
-      },
-      {
+      {"@type":"Event","@id":"https://soli-ways.online/#event","name":"SOLIWAYS 2027","url":"https://soli-ways.online/en","description":"SOLIWAYS 2027 is a four-day event about digital technologies and knowledge sharing, organized by SOLIWAYS at SOLICODE in Tangier. Its published program includes workshops, a jobs and internships forum, meetups, talks, and a web hackathon.","startDate":"2027-04-13T14:00:00+01:00","endDate":"2027-04-16","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","image":["https://soli-ways.online/assets/img/og-soliways-2027.png"],"location":{"@type":"Place","name":"SOLICODE","address":{"@type":"PostalAddress","addressLocality":"Tangier","addressCountry":"MA"}},"organizer":{"@id":"https://soli-ways.online/#organization"},"inLanguage":["fr","en"]},
+            {
         "@type": "FAQPage",
         "@id": "https://soli-ways.online/en#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Who can participate?",
+            "name": "What is SOLIWAYS 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The event is open to the general public: students, curious beginners, tech enthusiasts, developers, and freelancers."
+              "text": "SOLIWAYS 2027 is a four-day event about digital technologies and knowledge sharing, organized by SOLIWAYS at SOLICODE in Tangier. Its published program includes workshops, a jobs and internships forum, meetups, talks, and a web hackathon."
             }
           },
           {
             "@type": "Question",
-            "name": "How to register for workshops and the hackathon?",
+            "name": "When does SOLIWAYS 2027 take place?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The registration link will be available closer to the event on this page."
+              "text": "SOLIWAYS 2027 takes place from April 13 to 16, 2027. The official opening is April 13, 2027 at 14:00 Morocco time (UTC+01:00)."
             }
           },
           {
             "@type": "Question",
-            "name": "What is planned for the Day 4 hackathon?",
+            "name": "Where is SOLIWAYS 2027 held?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Day 4 (April 16, 2027) is dedicated to teamwork and building web prototypes in groups, with support from mentors and evaluation by a technical jury."
+              "text": "The event is held at SOLICODE in Tangier, Morocco. The full street address has not been published on the website."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can participate in SOLIWAYS 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SOLIWAYS 2027 is open to the general public, including high-school and university students, curious beginners, technology enthusiasts, developers, and freelancers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What activities and workshops are planned?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On April 13, the program lists the opening, welcome activities for partners and sponsors, and discussion around AI. April 14 includes six workshops: web development, artificial intelligence, AI Agents, cybersecurity, IT freelancing and entrepreneurship, and AI automation with n8n, plus a jobs and internships forum. April 15 includes meetups and talks on AI and cybersecurity. April 16 is dedicated to the web hackathon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens in the web hackathon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On April 16, participants will form teams, choose ideas, design and develop web prototypes, then present their projects to a jury. The program includes project evaluation, selection of winning teams, and an awards ceremony."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can visitors register, and what does participation cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The official registration link and participation details have not yet been announced. The website says the link will be published on this page closer to the event. No ticket price has been published."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is SOLIWAYS known for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "More than 1,000 people have attended previous SOLIWAYS editions. The published 2027 program focuses on digital technologies and includes workshops, meetups, talks, and a web hackathon."
             }
           }
         ]
@@ -588,37 +602,76 @@
           </div>
           <div class="lg:col-span-7 space-y-4" x-data="faqAccordion">
             <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
-              <button @click="toggle(1)"
-                      :aria-expanded="activeAccordion === 1 ? 'true' : 'false'"
-                      aria-controls="en-faq-panel-1"
-                      id="en-faq-trigger-1"
-                      class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
-                <span>Who can participate?</span>
-                <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 1 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </button>
-              <div x-cloak x-show="activeAccordion === 1" id="en-faq-panel-1" role="region" aria-labelledby="en-faq-trigger-1" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The event is open to the general public: students, curious beginners, tech enthusiasts, developers, and freelancers.</div>
+              <h3 class="m-0">
+                <button @click="toggle(1)" :aria-expanded="activeAccordion === 1 ? 'true' : 'false'" aria-controls="en-faq-panel-1" id="en-faq-trigger-1" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>What is SOLIWAYS 2027?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 1 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 1" id="en-faq-panel-1" role="region" aria-labelledby="en-faq-trigger-1" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">SOLIWAYS 2027 is a four-day event about digital technologies and knowledge sharing, organized by SOLIWAYS at SOLICODE in Tangier. Its published program includes workshops, a jobs and internships forum, meetups, talks, and a web hackathon.</div>
             </div>
             <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
-              <button @click="toggle(2)"
-                      :aria-expanded="activeAccordion === 2 ? 'true' : 'false'"
-                      aria-controls="en-faq-panel-2"
-                      id="en-faq-trigger-2"
-                      class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
-                <span>How to register for workshops and the hackathon?</span>
-                <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 2 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </button>
-              <div x-cloak x-show="activeAccordion === 2" id="en-faq-panel-2" role="region" aria-labelledby="en-faq-trigger-2" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The registration link will be available closer to the event on this page.</div>
+              <h3 class="m-0">
+                <button @click="toggle(2)" :aria-expanded="activeAccordion === 2 ? 'true' : 'false'" aria-controls="en-faq-panel-2" id="en-faq-trigger-2" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>When does SOLIWAYS 2027 take place?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 2 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 2" id="en-faq-panel-2" role="region" aria-labelledby="en-faq-trigger-2" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">SOLIWAYS 2027 takes place from April 13 to 16, 2027. The official opening is April 13, 2027 at 14:00 Morocco time (UTC+01:00).</div>
             </div>
             <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
-              <button @click="toggle(3)"
-                      :aria-expanded="activeAccordion === 3 ? 'true' : 'false'"
-                      aria-controls="en-faq-panel-3"
-                      id="en-faq-trigger-3"
-                      class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
-                <span>What is planned for the Day 4 hackathon?</span>
-                <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 3 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </button>
-              <div x-cloak x-show="activeAccordion === 3" id="en-faq-panel-3" role="region" aria-labelledby="en-faq-trigger-3" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">Day 4 (April 16, 2027) is dedicated to teamwork and building web prototypes in groups, with support from mentors and evaluation by a technical jury.</div>
+              <h3 class="m-0">
+                <button @click="toggle(3)" :aria-expanded="activeAccordion === 3 ? 'true' : 'false'" aria-controls="en-faq-panel-3" id="en-faq-trigger-3" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>Where is SOLIWAYS 2027 held?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 3 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 3" id="en-faq-panel-3" role="region" aria-labelledby="en-faq-trigger-3" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The event is held at SOLICODE in Tangier, Morocco. The full street address has not been published on the website.</div>
+            </div>
+            <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
+              <h3 class="m-0">
+                <button @click="toggle(4)" :aria-expanded="activeAccordion === 4 ? 'true' : 'false'" aria-controls="en-faq-panel-4" id="en-faq-trigger-4" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>Who can participate in SOLIWAYS 2027?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 4 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 4" id="en-faq-panel-4" role="region" aria-labelledby="en-faq-trigger-4" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">SOLIWAYS 2027 is open to the general public, including high-school and university students, curious beginners, technology enthusiasts, developers, and freelancers.</div>
+            </div>
+            <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
+              <h3 class="m-0">
+                <button @click="toggle(5)" :aria-expanded="activeAccordion === 5 ? 'true' : 'false'" aria-controls="en-faq-panel-5" id="en-faq-trigger-5" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>What activities and workshops are planned?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 5 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 5" id="en-faq-panel-5" role="region" aria-labelledby="en-faq-trigger-5" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">On April 13, the program lists the opening, welcome activities for partners and sponsors, and discussion around AI. April 14 includes six workshops: web development, artificial intelligence, AI Agents, cybersecurity, IT freelancing and entrepreneurship, and AI automation with n8n, plus a jobs and internships forum. April 15 includes meetups and talks on AI and cybersecurity. April 16 is dedicated to the web hackathon.</div>
+            </div>
+            <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
+              <h3 class="m-0">
+                <button @click="toggle(6)" :aria-expanded="activeAccordion === 6 ? 'true' : 'false'" aria-controls="en-faq-panel-6" id="en-faq-trigger-6" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>What happens in the web hackathon?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 6 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 6" id="en-faq-panel-6" role="region" aria-labelledby="en-faq-trigger-6" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">On April 16, participants will form teams, choose ideas, design and develop web prototypes, then present their projects to a jury. The program includes project evaluation, selection of winning teams, and an awards ceremony.</div>
+            </div>
+            <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
+              <h3 class="m-0">
+                <button @click="toggle(7)" :aria-expanded="activeAccordion === 7 ? 'true' : 'false'" aria-controls="en-faq-panel-7" id="en-faq-trigger-7" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>How can visitors register, and what does participation cost?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 7 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 7" id="en-faq-panel-7" role="region" aria-labelledby="en-faq-trigger-7" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">The official registration link and participation details have not yet been announced. The website says the link will be published on this page closer to the event. No ticket price has been published.</div>
+            </div>
+            <div class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden transition">
+              <h3 class="m-0">
+                <button @click="toggle(8)" :aria-expanded="activeAccordion === 8 ? 'true' : 'false'" aria-controls="en-faq-panel-8" id="en-faq-trigger-8" class="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark transition">
+                  <span>What is SOLIWAYS known for?</span>
+                  <svg class="w-5 h-5 text-primary transform transition-transform duration-300" :class="activeAccordion === 8 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </h3>
+              <div x-cloak x-show="activeAccordion === 8" id="en-faq-panel-8" role="region" aria-labelledby="en-faq-trigger-8" class="px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-dark-border/50 pt-3">More than 1,000 people have attended previous SOLIWAYS editions. The published 2027 program focuses on digital technologies and includes workshops, meetups, talks, and a web hackathon.</div>
             </div>
           </div>
         </div>

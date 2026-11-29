@@ -114,17 +114,32 @@ for (const page of pages) {
       errors.push(`${label}: invalid JSON-LD (${error.message})`);
       continue;
     }
-    const types = (data['@graph'] || [data]).map((node) => node['@type']);
+    const graph = data['@graph'] || [data];
+    const types = graph.map((node) => node['@type']);
     for (const required of ['Organization', 'WebSite', 'WebPage', 'Event', 'FAQPage']) {
       check(types.includes(required), `${label}: JSON-LD missing ${required}`);
     }
     if (page.breadcrumb) check(types.includes('BreadcrumbList'), `${label}: JSON-LD missing BreadcrumbList`);
-    const event = (data['@graph'] || []).find((node) => node['@type'] === 'Event');
+    const event = graph.find((node) => node['@type'] === 'Event');
     check(event && event.startDate && event.endDate, `${label}: Event needs startDate and endDate`);
     check(event && event.startDate === page.startDate, `${label}: Event startDate must be ${page.startDate}`);
     check(event && event.endDate === page.endDate, `${label}: Event endDate must not include an unconfirmed time`);
     check(event && event.location && event.location.address, `${label}: Event needs a location address`);
     check(event && event.location && event.location.name === 'SOLICODE', `${label}: Event venue must be SOLICODE`);
+
+    const faq = graph.find((node) => node['@type'] === 'FAQPage');
+    check(faq && Array.isArray(faq.mainEntity) && faq.mainEntity.length === 8, `${label}: FAQPage must contain the 8 visible event questions`);
+    if (faq && Array.isArray(faq.mainEntity)) {
+      const visibleHtml = html.replace(jsonLdBlocks[0][0], '');
+      for (let index = 0; index < faq.mainEntity.length; index += 1) {
+        const question = faq.mainEntity[index];
+        check(visibleHtml.includes(question.name), `${label}: FAQ question is missing from visible content: ${question.name}`);
+        check(visibleHtml.includes(question.acceptedAnswer && question.acceptedAnswer.text), `${label}: FAQ answer does not match visible content for: ${question.name}`);
+        const prefix = page.lang === 'en' ? 'en-' : '';
+        check(visibleHtml.includes(`id="${prefix}faq-trigger-${index + 1}"`) && visibleHtml.includes(`id="${prefix}faq-panel-${index + 1}"`), `${label}: FAQ question/answer ARIA linkage is incomplete for item ${index + 1}`);
+      }
+      check(event && faq.mainEntity[0] && event.description === faq.mainEntity[0].acceptedAnswer.text, `${label}: Event description must match the visible direct event answer`);
+    }
   }
 
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);

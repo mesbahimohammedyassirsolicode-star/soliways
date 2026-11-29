@@ -113,7 +113,7 @@ These photos are not images of SOLIWAYS 2027.
 - WebSite: SOLIWAYS 2027
 - WebPage: French and English homepages
 - Event: SOLIWAYS 2027, 13–16 April 2027, SOLICODE, Tangier, Morocco
-- FAQPage: audience, registration and hackathon questions
+- FAQPage: event description, dates and start time, venue, audience, activities, hackathon, registration and previous-edition attendance questions
 - BreadcrumbList: French homepage and English page hierarchy
 
 ## What is not published
