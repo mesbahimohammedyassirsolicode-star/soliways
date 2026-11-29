@@ -17,8 +17,8 @@
   - `<section id="accueil">`: Hero Banner + Live Countdown + Impact Numbers
   - `<section id="a-propos">`: Event Overview, Vision & 3 Pillars (Apprendre, Échanger, Pratiquer)
   - `<section id="programme">`: Interactive 4-Day Timeline (J1 to J4 Hackathon)
-  - `<section id="thematiques">`: 5 Thematic Exploration Tracks
-  - `<section id="equipe">`: Organizer Spotlight (SOLICODE Team)
+  - `<section id="thematiques">`: 6 Thematic Exploration Tracks
+  - `<section id="equipe">`: Organizer Spotlight (SOLIWAYS)
   - `<section id="inscriptions">`: Registration Call-To-Action & Notification Modal
   - `<section id="pratique">`: Practical Info, Event Access & FAQ
 - `<footer>`: Brand, Links, Socials, Legal mentions
@@ -108,8 +108,8 @@ H1: SOLIWAY 2027 — Apprendre. Échanger. Créer.
   "@type": "Event",
   "name": "SOLIWAY 2027",
   "description": "Quatre jours pour explorer les technologies numériques, partager des expériences et donner vie à des idées avec l'équipe SOLICODE.",
-  "startDate": "2027-04-13T09:00:00+01:00",
-  "endDate": "2027-04-16T18:00:00+01:00",
+  "startDate": "2027-04-13T14:00:00+01:00",
+  "endDate": "2027-04-16",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {

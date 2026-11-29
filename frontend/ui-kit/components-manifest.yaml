@@ -161,7 +161,7 @@ components:
     specs:
       visual: "Stack with large bold number and uppercase label"
       elements: ["Number", "Label"]
-      data: { number: "+1000", label: "Participants" }
+      data: { number: "+1000", label: "Previous editions" }
       states: ["default"]
       alpine: "none"
       notes: "Validated by user GO."
@@ -194,7 +194,7 @@ components:
       elements: ["Event badge", "H1 Title", "Tagline", "Narrative", "Countdown grid", "CTA buttons", "Stats bar"]
       data: { event: "SOLIWAYS 2027", dates: "13 — 16 Avril 2027" }
       states: ["default", "responsive"]
-      alpine: "Alpine.js countdown calculator targeting 2027-04-13T09:00:00"
+      alpine: "Alpine.js countdown calculator targeting 2027-04-13T14:00:00"
       notes: "Validated by user GO."
 
   - name: "AboutSection"
@@ -232,11 +232,11 @@ components:
     platform: "web"
     path: "./organisms/ThemesSection.html"
     status: "validated"
-    description: "Section showcasing the 5 core IT domains with futuristic card styling."
+    description: "Section showcasing the 6 event themes with futuristic card styling."
     dependencies: ["atoms/Badge", "molecules/ThemeCard"]
     specs:
-      visual: "Grid of 5 cards with dark surface and cyber hover glow"
-      elements: ["Badge", "H2 Title", "5 Theme Cards"]
+      visual: "Grid of 6 cards with dark surface and cyber hover glow"
+      elements: ["Badge", "H2 Title", "6 Theme Cards"]
       data: {}
       states: ["default"]
       alpine: "none"

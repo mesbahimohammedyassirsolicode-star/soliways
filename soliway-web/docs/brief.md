@@ -36,4 +36,4 @@
 ## Assumptions and open questions
 - **Assumption 1**: Scope is single-page responsive event web showcase (`web` only), since registrations will be handled externally or at a later date as specified in the content document.
 - **Assumption 2**: Project folder is named `soliway-web` inside the workspace.
-- **Assumption 3**: A live countdown timer targeting 2027-04-13 09:00:00 (Tangier time) will be integrated in the Hero or Event Details section.
+- **Assumption 3**: A live countdown timer targeting 2027-04-13 14:00:00 (Tangier time) will be integrated in the Hero or Event Details section.
