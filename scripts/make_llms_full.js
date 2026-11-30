@@ -61,7 +61,7 @@ The website identifies the two organizations above as partners. This summary doe
 - Images in the gallery depict previous editions, not SOLIWAYS 2027.
 - The “more than 1,000” figure refers to attendance across previous editions only.
 - This file summarizes information published on the official SOLIWAYS website; details may change if the organizer updates that information.
-- Last updated: 29 November 2026.
+- Last updated: 30 November 2026.
 `;
 fs.writeFileSync(out, content, 'utf8');
 console.log('done');

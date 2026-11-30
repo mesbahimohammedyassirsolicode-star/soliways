@@ -22,13 +22,25 @@ for (const [file, pageId] of [
     ? 'SOLIWAYS is the organizer of SOLIWAYS 2027, a technology event focused on digital technologies and knowledge sharing in Tangier, Morocco.'
     : 'SOLIWAYS organise SOLIWAYS 2027, un événement consacré aux technologies numériques et au partage des connaissances à Tanger, au Maroc.';
 
-  event.location.sameAs = 'https://solicode.co/';
+  event.url = 'https://soli-ways.online/';
+  event.location = { '@id': 'https://soli-ways.online/#solicode-venue' };
   page.mentions = [
     { '@id': 'https://soli-ways.online/#solicode' },
     { '@id': 'https://soli-ways.online/#artvot' },
   ];
 
   for (const entity of [
+    {
+      '@type': 'Place',
+      '@id': 'https://soli-ways.online/#solicode-venue',
+      name: 'SOLICODE',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Tangier',
+        addressCountry: 'MA',
+      },
+      sameAs: 'https://solicode.co/',
+    },
     {
       '@type': 'Organization',
       '@id': 'https://soli-ways.online/#solicode',

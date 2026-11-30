@@ -123,13 +123,18 @@ for (const page of pages) {
     const event = graph.find((node) => node['@type'] === 'Event');
     const organization = graph.find((node) => node['@id'] === 'https://soli-ways.online/#organization');
     const schemaPage = graph.find((node) => node['@type'] === 'WebPage');
+    const schemaIds = graph.map((node) => node['@id']).filter(Boolean);
+    check(new Set(schemaIds).size === schemaIds.length, `${label}: JSON-LD contains duplicate entity @id values`);
+    check(schemaPage && schemaPage.url === page.canonical && schemaPage.inLanguage === page.lang, `${label}: WebPage URL/language must match its canonical page`);
+    check(schemaPage && schemaPage.about && schemaPage.about['@id'] === 'https://soli-ways.online/#event', `${label}: WebPage must reference the shared Event entity`);
     check(event && event.startDate && event.endDate, `${label}: Event needs startDate and endDate`);
+    check(event && event['@id'] === 'https://soli-ways.online/#event', `${label}: Event must use the shared event @id`);
     check(event && event.startDate === page.startDate, `${label}: Event startDate must be ${page.startDate}`);
     check(event && event.endDate === page.endDate, `${label}: Event endDate must not include an unconfirmed time`);
-    check(event && event.location && event.location.address, `${label}: Event needs a location address`);
-    check(event && event.location && event.location.name === 'SOLICODE', `${label}: Event venue must be SOLICODE`);
+    check(event && event.url === 'https://soli-ways.online/', `${label}: shared Event URL must use the canonical event URL`);
+    check(event && event.location && event.location['@id'] === 'https://soli-ways.online/#solicode-venue', `${label}: Event venue must reference the shared SOLICODE Place entity`);
     check(event && event.organizer && event.organizer['@id'] === 'https://soli-ways.online/#organization', `${label}: Event organizer must resolve to SOLIWAYS`);
-    check(event && event.location && event.location.sameAs === 'https://solicode.co/', `${label}: Event venue must resolve to the verified SOLICODE website`);
+    check(graph.some((node) => node['@id'] === 'https://soli-ways.online/#solicode-venue' && node['@type'] === 'Place' && node.sameAs === 'https://solicode.co/' && node.address && node.address.addressCountry === 'MA'), `${label}: shared venue Place must resolve to SOLICODE in Morocco`);
     check(organization && !organization.alternateName, `${label}: Event name must not be represented as an alternate name of the SOLIWAYS organization`);
     const mentions = (schemaPage && schemaPage.mentions || []).map((entity) => entity['@id']);
     check(mentions.includes('https://soli-ways.online/#solicode') && mentions.includes('https://soli-ways.online/#artvot'), `${label}: WebPage must reference the listed partner entities`);
@@ -164,7 +169,28 @@ for (const page of pages) {
     if (target.startsWith('/ui-kit')) continue;
     linkTargets.add(target.split('#')[0].split('?')[0] || '/');
   }
+  for (const match of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+    for (const candidate of match[1].split(',')) {
+      const target = candidate.trim().split(/\s+/)[0];
+      if (!target.startsWith('/') || target.startsWith('//')) continue;
+      linkTargets.add(target.split('#')[0].split('?')[0]);
+    }
+  }
 }
+
+// This standalone French agenda is intentionally excluded until an equivalent
+// English page is published and reciprocal language alternates can be added.
+const agenda = read('agenda.html');
+check(/^<!doctype html>/i.test(agenda), 'agenda.html: missing HTML5 doctype');
+check(/<html lang="fr"/.test(agenda), 'agenda.html: document language must be fr');
+check(/<meta name="viewport" content="width=device-width/i.test(agenda), 'agenda.html: missing mobile viewport metadata');
+check(/<meta name="robots" content="noindex, follow">/.test(agenda), 'agenda.html: must remain excluded from indexing until translated');
+check(agenda.includes('<link rel="canonical" href="https://soli-ways.online/agenda">'), 'agenda.html: canonical must use the clean URL');
+const agendaTitle = agenda.match(/<title>([^<]+)<\/title>/);
+check(agendaTitle && agendaTitle[1].length >= 30 && agendaTitle[1].length <= 65, 'agenda.html: missing or unsuitable title');
+const agendaDescription = agenda.match(/<meta name="description" content="([^"]+)"/);
+check(agendaDescription && agendaDescription[1].length >= 70 && agendaDescription[1].length <= 165, 'agenda.html: missing or unsuitable description');
+check(agenda.includes('14 h (UTC+01:00)'), 'agenda.html: official opening time is missing');
 
 // Resolve clean URLs the same way Vercel does.
 function resolveTarget(target) {
@@ -199,11 +225,13 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[
 check(locs.length === 2, `sitemap.xml: expected 2 URLs, found ${locs.length}`);
 check(locs.includes('https://soli-ways.online/'), 'sitemap.xml: missing homepage');
 check(locs.includes('https://soli-ways.online/en'), 'sitemap.xml: missing /en');
+check(!locs.includes('https://soli-ways.online/agenda'), 'sitemap.xml: noindex agenda must not be listed');
 check(new Set(locs).size === locs.length, 'sitemap.xml: duplicate URL entries found');
 check(!sitemap.includes('/en.html'), 'sitemap.xml: must not contain /en.html');
 check((sitemap.match(/hreflang="en"/g) || []).length === 2, 'sitemap.xml: expected hreflang alternates on both URLs');
 check((sitemap.match(/hreflang="fr"/g) || []).length === 2, 'sitemap.xml: expected French hreflang alternates on both URLs');
 check((sitemap.match(/hreflang="x-default"/g) || []).length === 2, 'sitemap.xml: expected x-default alternates on both URLs');
+check(sitemap === fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), 'root and deployed sitemap copies must match');
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
 const today = new Date().toISOString().slice(0, 10);
 check(lastmods.length === 2 && lastmods.every((date) => date <= today), `sitemap.xml: lastmod must not be in the future (${lastmods.join(', ')})`);
@@ -222,6 +250,10 @@ const llmsFull = read('llms-full.txt');
 check(llmsFull.includes('2027-04-13T14:00:00+01:00'), 'llms-full.txt: incorrect or missing event start');
 check(llmsFull.includes('more than 1,000 people attended previous editions'), 'llms-full.txt: missing historical attendance context');
 check(!llmsFull.includes('2027-04-13T09:00:00') && !llmsFull.includes('2027-04-16T18:00:00'), 'llms-full.txt: contains unconfirmed event times');
+
+const appJs = fs.readFileSync(path.join(frontend, 'assets', 'js', 'app.js'), 'utf8');
+check(appJs.includes("Date.parse('2027-04-13T14:00:00+01:00')"), 'countdown: target must be the official event opening time');
+check(new Date(Date.parse('2027-04-13T14:00:00+01:00')).toISOString() === '2027-04-13T13:00:00.000Z', 'countdown: official Morocco time offset does not resolve correctly');
 
 // --- OG image -------------------------------------------------------------
 const ogPath = path.join(frontend, 'assets', 'img', 'og-soliways-2027.png');
