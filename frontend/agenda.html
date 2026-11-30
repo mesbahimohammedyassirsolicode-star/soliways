@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1424">
-  <meta name="description" content="Le programme des quatre jours de SOLIWAYS 2027 à Tanger, du 13 au 16 avril.">
-  <title>Programme · SOLIWAYS 2027</title>
+  <meta name="description" content="Consultez le programme publié de SOLIWAYS 2027 à SOLICODE, Tanger, du 13 au 16 avril. Ouverture officielle le 13 avril à 14 h, heure du Maroc (UTC+01:00).">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://soli-ways.online/agenda">
+  <title>Programme des quatre jours | SOLIWAYS 2027 à Tanger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +53,7 @@
   <main class="wrap">
     <header class="top">
       <h1>Quatre jours. Une<br class="wide-break"> nouvelle perspective.</h1>
-      <p class="event-meta">Du 13 au 16 avril 2027 · SOLICODE, Tanger</p>
+      <p class="event-meta">Du 13 au 16 avril 2027 · Ouverture le 13 avril à 14 h (UTC+01:00) · SOLICODE, Tanger</p>
     </header>
     <section class="agenda" aria-label="Programme des quatre jours">
       <div class="days" id="day-tabs" role="tablist" aria-label="Choisir une journée" aria-orientation="vertical"></div>
@@ -65,10 +67,10 @@
   </main>
   <script>
     const days = [
-      { date:'13 AVRIL · 2027', shortDate:'13 AVRIL', title:'Ouverture & Networking', description:'Lancement officiel de SOLIWAYS 2027 dans une atmosphère dédiée à la technologie, aux échanges et à la découverte des opportunités.', activities:['Accueil des partenaires et sponsors','Cérémonie officielle d’ouverture','Présentation de SOLIWAYS, de ses objectifs et de son programme','Échanges autour des dernières évolutions de l’intelligence artificielle','Networking entre les partenaires'] },
-      { date:'14 AVRIL · 2027', shortDate:'14 AVRIL', title:'Ateliers spécialisés & Forum des opportunités', description:'Une journée pratique pour approfondir les technologies numériques et rencontrer les acteurs qui font évoluer le secteur.', activities:['Ateliers pratiques en intelligence artificielle','Développement web et technologies émergentes','Cybersécurité : méthodes et bonnes pratiques','Forum des opportunités et rencontres professionnelles','Échanges avec les partenaires et intervenants'] },
-      { date:'15 AVRIL · 2027', shortDate:'15 AVRIL', title:'Meetups, Speakers & Conférences', description:'Des rencontres et des idées nouvelles avec des experts, des speakers et une communauté passionnée par la tech.', activities:['Conférences animées par des experts','Témoignages de professionnels du numérique','Meetups thématiques et échanges en petits groupes','Questions-réponses avec les speakers','Networking de la communauté tech'] },
-      { date:'16 AVRIL · 2027', shortDate:'16 AVRIL', title:'Hackathon — From Ideas to Solutions', description:'Quatre jours d’inspiration se concrétisent : les équipes imaginent, développent et présentent des solutions à impact.', activities:['Lancement du hackathon et formation des équipes','Conception et développement des projets','Mentorat et accompagnement par des experts','Présentation des solutions devant le jury','Cérémonie de clôture et remise des prix'] }
+      { date:'13 AVRIL · 2027', shortDate:'13 AVRIL', title:'Ouverture & Networking', description:'Ouverture officielle de SOLIWAYS 2027, accueil des partenaires et sponsors, présentation de l’événement et échanges autour de l’intelligence artificielle.', activities:['Accueil des partenaires et sponsors','Cérémonie officielle d’ouverture à 14 h (UTC+01:00)','Présentation de SOLIWAYS, de ses objectifs et de son programme','Échanges autour des dernières évolutions de l’intelligence artificielle','Networking entre les partenaires'] },
+      { date:'14 AVRIL · 2027', shortDate:'14 AVRIL', title:'Ateliers spécialisés & Forum des opportunités', description:'Six ateliers thématiques et un forum emploi et stages sont prévus au programme.', activities:['Atelier — Développement Web','Atelier — Intelligence Artificielle','Atelier — AI Agents','Atelier — Cybersécurité','Atelier — Freelance & Entrepreneuriat IT','Atelier — AI Automation avec n8n','Forum emploi et stages'] },
+      { date:'15 AVRIL · 2027', shortDate:'15 AVRIL', title:'Meetups & Conférences', description:'Une journée de rencontres et d’échanges autour des technologies numériques.', activities:['Meetups autour des projets et expériences technologiques','Rencontres entre participants et professionnels','Conférences sur l’intelligence artificielle','Interventions autour de la cybersécurité','Partage d’expériences et découverte des tendances numériques'] },
+      { date:'16 AVRIL · 2027', shortDate:'16 AVRIL', title:'Hackathon web', description:'Un défi collaboratif où les équipes imaginent des idées, développent des prototypes web et présentent leurs projets à un jury.', activities:['Constitution des équipes et sélection des idées','Identification des problématiques et conception des solutions','Développement des prototypes web','Présentation des projets devant un jury','Évaluation et sélection des équipes gagnantes','Remise des prix'] }
     ];
     const tabList = document.getElementById('day-tabs');
     tabList.replaceChildren(...days.map((day,index)=>{

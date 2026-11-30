@@ -7,12 +7,8 @@ document.addEventListener('alpine:init', () => {
   // Global Navigation State
   Alpine.data('navbar', () => ({
     mobileOpen: false,
-    scrolled: false,
     activeSection: window.location.hash.slice(1) || '',
     init() {
-      this.checkScroll();
-      this.handleScroll = () => this.checkScroll();
-      window.addEventListener('scroll', this.handleScroll, { passive: true });
       this.sectionObserver = new IntersectionObserver((entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) this.activeSection = visible.target.id;
@@ -31,16 +27,12 @@ document.addEventListener('alpine:init', () => {
       });
       this.handleResize();
     },
-    checkScroll() {
-      this.scrolled = window.pageYOffset > 20;
-    },
     closeMobile() {
       this.mobileOpen = false;
       document.body.style.overflow = '';
     },
     destroy() {
       window.removeEventListener('resize', this.handleResize);
-      window.removeEventListener('scroll', this.handleScroll);
       this.sectionObserver?.disconnect();
       document.body.style.overflow = '';
     }
@@ -101,9 +93,20 @@ document.addEventListener('alpine:init', () => {
   Alpine.data('scrollTop', () => ({
     visible: false,
     init() {
-      window.addEventListener('scroll', () => {
-        this.visible = window.pageYOffset > 400;
-      });
+      this.scrollFrame = 0;
+      this.handleScroll = () => {
+        if (this.scrollFrame) return;
+        this.scrollFrame = requestAnimationFrame(() => {
+          this.visible = window.scrollY > 400;
+          this.scrollFrame = 0;
+        });
+      };
+      this.handleScroll();
+      window.addEventListener('scroll', this.handleScroll, { passive: true });
+    },
+    destroy() {
+      window.removeEventListener('scroll', this.handleScroll);
+      if (this.scrollFrame) cancelAnimationFrame(this.scrollFrame);
     },
     scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
