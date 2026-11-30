@@ -20,8 +20,8 @@ const pages = [
   {
     file: 'index.html',
     lang: 'fr',
-    canonical: 'https://soli-ways.online/',
-    ogUrl: 'https://soli-ways.online/',
+    canonical: 'https://www.soli-ways.online/',
+    ogUrl: 'https://www.soli-ways.online/',
     startDate: '2027-04-13T14:00:00+01:00',
     endDate: '2027-04-16',
     breadcrumb: false
@@ -29,8 +29,8 @@ const pages = [
   {
     file: 'en.html',
     lang: 'en',
-    canonical: 'https://soli-ways.online/en',
-    ogUrl: 'https://soli-ways.online/en',
+    canonical: 'https://www.soli-ways.online/en',
+    ogUrl: 'https://www.soli-ways.online/en',
     startDate: '2027-04-13T14:00:00+01:00',
     endDate: '2027-04-16',
     breadcrumb: true
@@ -68,9 +68,9 @@ for (const page of pages) {
 
   check(html.includes(`<link rel="canonical" href="${page.canonical}">`), `${label}: canonical must be ${page.canonical}`);
   for (const [language, url] of Object.entries({
-    fr: 'https://soli-ways.online/',
-    en: 'https://soli-ways.online/en',
-    'x-default': 'https://soli-ways.online/'
+    fr: 'https://www.soli-ways.online/',
+    en: 'https://www.soli-ways.online/en',
+    'x-default': 'https://www.soli-ways.online/'
   })) {
     check(
       html.includes(`<link rel="alternate" hreflang="${language}" href="${url}">`),
@@ -81,7 +81,7 @@ for (const page of pages) {
   for (const property of ['og:type', 'og:title', 'og:description', 'og:site_name', 'og:locale', 'og:image:alt']) {
     check(html.includes(`property="${property}"`), `${label}: missing ${property} metadata`);
   }
-  check(html.includes('og:image" content="https://soli-ways.online/assets/img/og-soliways-2027.png"'), `${label}: OG image must be the PNG`);
+  check(html.includes('og:image" content="https://www.soli-ways.online/assets/img/og-soliways-2027.png"'), `${label}: OG image must be the PNG`);
   check(html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'), `${label}: OG image dimensions must be 1200x630`);
   for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
     check(html.includes(`name="${name}"`), `${label}: missing ${name} metadata`);
@@ -121,25 +121,25 @@ for (const page of pages) {
     }
     if (page.breadcrumb) check(types.includes('BreadcrumbList'), `${label}: JSON-LD missing BreadcrumbList`);
     const event = graph.find((node) => node['@type'] === 'Event');
-    const organization = graph.find((node) => node['@id'] === 'https://soli-ways.online/#organization');
+    const organization = graph.find((node) => node['@id'] === 'https://www.soli-ways.online/#organization');
     const schemaPage = graph.find((node) => node['@type'] === 'WebPage');
     const schemaIds = graph.map((node) => node['@id']).filter(Boolean);
     check(new Set(schemaIds).size === schemaIds.length, `${label}: JSON-LD contains duplicate entity @id values`);
     check(schemaPage && schemaPage.url === page.canonical && schemaPage.inLanguage === page.lang, `${label}: WebPage URL/language must match its canonical page`);
-    check(schemaPage && schemaPage.about && schemaPage.about['@id'] === 'https://soli-ways.online/#event', `${label}: WebPage must reference the shared Event entity`);
+    check(schemaPage && schemaPage.about && schemaPage.about['@id'] === 'https://www.soli-ways.online/#event', `${label}: WebPage must reference the shared Event entity`);
     check(event && event.startDate && event.endDate, `${label}: Event needs startDate and endDate`);
-    check(event && event['@id'] === 'https://soli-ways.online/#event', `${label}: Event must use the shared event @id`);
+    check(event && event['@id'] === 'https://www.soli-ways.online/#event', `${label}: Event must use the shared event @id`);
     check(event && event.startDate === page.startDate, `${label}: Event startDate must be ${page.startDate}`);
     check(event && event.endDate === page.endDate, `${label}: Event endDate must not include an unconfirmed time`);
-    check(event && event.url === 'https://soli-ways.online/', `${label}: shared Event URL must use the canonical event URL`);
-    check(event && event.location && event.location['@id'] === 'https://soli-ways.online/#solicode-venue', `${label}: Event venue must reference the shared SOLICODE Place entity`);
-    check(event && event.organizer && event.organizer['@id'] === 'https://soli-ways.online/#organization', `${label}: Event organizer must resolve to SOLIWAYS`);
-    check(graph.some((node) => node['@id'] === 'https://soli-ways.online/#solicode-venue' && node['@type'] === 'Place' && node.sameAs === 'https://solicode.co/' && node.address && node.address.addressCountry === 'MA'), `${label}: shared venue Place must resolve to SOLICODE in Morocco`);
+    check(event && event.url === 'https://www.soli-ways.online/', `${label}: shared Event URL must use the canonical event URL`);
+    check(event && event.location && event.location['@id'] === 'https://www.soli-ways.online/#solicode-venue', `${label}: Event venue must reference the shared SOLICODE Place entity`);
+    check(event && event.organizer && event.organizer['@id'] === 'https://www.soli-ways.online/#organization', `${label}: Event organizer must resolve to SOLIWAYS`);
+    check(graph.some((node) => node['@id'] === 'https://www.soli-ways.online/#solicode-venue' && node['@type'] === 'Place' && node.sameAs === 'https://solicode.co/' && node.address && node.address.addressCountry === 'MA'), `${label}: shared venue Place must resolve to SOLICODE in Morocco`);
     check(organization && !organization.alternateName, `${label}: Event name must not be represented as an alternate name of the SOLIWAYS organization`);
     const mentions = (schemaPage && schemaPage.mentions || []).map((entity) => entity['@id']);
-    check(mentions.includes('https://soli-ways.online/#solicode') && mentions.includes('https://soli-ways.online/#artvot'), `${label}: WebPage must reference the listed partner entities`);
-    check(graph.some((node) => node['@id'] === 'https://soli-ways.online/#solicode' && node.url === 'https://solicode.co/'), `${label}: SOLICODE entity is missing its verified website`);
-    check(graph.some((node) => node['@id'] === 'https://soli-ways.online/#artvot' && node.url === 'https://artvot.com/'), `${label}: Artvot entity is missing its verified website`);
+    check(mentions.includes('https://www.soli-ways.online/#solicode') && mentions.includes('https://www.soli-ways.online/#artvot'), `${label}: WebPage must reference the listed partner entities`);
+    check(graph.some((node) => node['@id'] === 'https://www.soli-ways.online/#solicode' && node.url === 'https://solicode.co/'), `${label}: SOLICODE entity is missing its verified website`);
+    check(graph.some((node) => node['@id'] === 'https://www.soli-ways.online/#artvot' && node.url === 'https://artvot.com/'), `${label}: Artvot entity is missing its verified website`);
 
     const faq = graph.find((node) => node['@type'] === 'FAQPage');
     check(faq && Array.isArray(faq.mainEntity) && faq.mainEntity.length === 8, `${label}: FAQPage must contain the 8 visible event questions`);
@@ -178,6 +178,53 @@ for (const page of pages) {
   }
 }
 
+// --- Dedicated content pages (programme / themes / hackathon, FR+EN) -------
+const contentPages = [
+  { file: 'programme.html', lang: 'fr', canonical: 'https://www.soli-ways.online/programme', alt: 'https://www.soli-ways.online/en/programme' },
+  { file: 'themes.html', lang: 'fr', canonical: 'https://www.soli-ways.online/themes', alt: 'https://www.soli-ways.online/en/themes' },
+  { file: 'hackathon.html', lang: 'fr', canonical: 'https://www.soli-ways.online/hackathon', alt: 'https://www.soli-ways.online/en/hackathon' },
+  { file: 'en/programme.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/programme', alt: 'https://www.soli-ways.online/programme' },
+  { file: 'en/themes.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/themes', alt: 'https://www.soli-ways.online/themes' },
+  { file: 'en/hackathon.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/hackathon', alt: 'https://www.soli-ways.online/hackathon' }
+];
+for (const contentPage of contentPages) {
+  const html = read(contentPage.file);
+  const label = contentPage.file;
+  check(/^<!doctype html>/i.test(html), `${label}: missing HTML5 doctype`);
+  check(new RegExp(`<html lang="${contentPage.lang}"`).test(html), `${label}: html lang must be ${contentPage.lang}`);
+  check(/<meta name="robots" content="index, follow">/.test(html), `${label}: page must be indexable`);
+  const contentTitle = html.match(/<title>([^<]+)<\/title>/);
+  check(contentTitle && contentTitle[1].length >= 30 && contentTitle[1].length <= 65, `${label}: title length must be 30-65`);
+  const contentDescription = html.match(/<meta name="description" content="([^"]+)"/);
+  check(contentDescription && contentDescription[1].length >= 70 && contentDescription[1].length <= 165, `${label}: description length must be 70-165`);
+  check(html.includes(`<link rel="canonical" href="${contentPage.canonical}">`), `${label}: canonical must be ${contentPage.canonical}`);
+  check(html.includes(`<link rel="alternate" hreflang="${contentPage.lang}" href="${contentPage.canonical}">`), `${label}: missing self hreflang`);
+  check(html.includes(`<link rel="alternate" hreflang="${contentPage.lang === 'fr' ? 'en' : 'fr'}" href="${contentPage.alt}">`), `${label}: missing alternate-language hreflang`);
+  check(html.includes(`<meta property="og:url" content="${contentPage.canonical}">`), `${label}: og:url must be ${contentPage.canonical}`);
+  const contentH1s = html.match(/<h1\b/g) || [];
+  check(contentH1s.length === 1, `${label}: expected exactly one h1, found ${contentH1s.length}`);
+  const contentJsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  check(contentJsonLd.length === 1, `${label}: expected one JSON-LD block, found ${contentJsonLd.length}`);
+  if (contentJsonLd.length === 1) {
+    let contentData;
+    try { contentData = JSON.parse(contentJsonLd[0][1]); } catch (error) { errors.push(`${label}: invalid JSON-LD (${error.message})`); }
+    if (contentData) {
+      const contentGraph = contentData['@graph'] || [contentData];
+      const contentTypes = contentGraph.map((node) => node['@type']);
+      check(contentTypes.includes('WebPage') && contentTypes.includes('Event') && contentTypes.includes('BreadcrumbList'), `${label}: JSON-LD must include WebPage, Event and BreadcrumbList`);
+      const contentPageNode = contentGraph.find((node) => node['@type'] === 'WebPage');
+      check(contentPageNode && contentPageNode.url === contentPage.canonical && contentPageNode.inLanguage === contentPage.lang, `${label}: WebPage URL/language must match its canonical page`);
+      const contentEvent = contentGraph.find((node) => node['@type'] === 'Event');
+      check(contentEvent && contentEvent['@id'] === 'https://www.soli-ways.online/#event' && contentEvent.startDate === '2027-04-13T14:00:00+01:00' && contentEvent.endDate === '2027-04-16', `${label}: Event must use the shared event entity and official dates`);
+    }
+  }
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const target = match[1];
+    if (!target.startsWith('/') || target.startsWith('//') || target.startsWith('/#')) continue;
+    linkTargets.add(target.split('#')[0].split('?')[0] || '/');
+  }
+}
+
 // This standalone French agenda is intentionally excluded until an equivalent
 // English page is published and reciprocal language alternates can be added.
 const agenda = read('agenda.html');
@@ -185,7 +232,7 @@ check(/^<!doctype html>/i.test(agenda), 'agenda.html: missing HTML5 doctype');
 check(/<html lang="fr"/.test(agenda), 'agenda.html: document language must be fr');
 check(/<meta name="viewport" content="width=device-width/i.test(agenda), 'agenda.html: missing mobile viewport metadata');
 check(/<meta name="robots" content="noindex, follow">/.test(agenda), 'agenda.html: must remain excluded from indexing until translated');
-check(agenda.includes('<link rel="canonical" href="https://soli-ways.online/agenda">'), 'agenda.html: canonical must use the clean URL');
+check(agenda.includes('<link rel="canonical" href="https://www.soli-ways.online/agenda">'), 'agenda.html: canonical must use the clean URL');
 const agendaTitle = agenda.match(/<title>([^<]+)<\/title>/);
 check(agendaTitle && agendaTitle[1].length >= 30 && agendaTitle[1].length <= 65, 'agenda.html: missing or unsuitable title');
 const agendaDescription = agenda.match(/<meta name="description" content="([^"]+)"/);
@@ -207,9 +254,12 @@ for (const target of linkTargets) {
 }
 
 // --- Canonical host consistency ------------------------------------------
-for (const file of ['index.html', 'en.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+// Canonical host is www: apex 308-redirects to www (verified live 2026-11-30).
+// No live file may contain an apex-host URL.
+for (const file of ['index.html', 'en.html', 'programme.html', 'themes.html', 'hackathon.html', 'en/programme.html', 'en/themes.html', 'en/hackathon.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
   const content = read(file);
-  check(!content.includes('www.soli-ways.online'), `${file}: contains www host`);
+  check(!/https:\/\/soli-ways\.online/.test(content), `${file}: contains apex host, must use www.soli-ways.online`);
+  check(content.includes('www.soli-ways.online') || file === '404.html', `${file}: missing www host`);
 }
 
 // --- robots.txt -----------------------------------------------------------
@@ -217,24 +267,30 @@ const robots = read('robots.txt');
 for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'GPTBot', 'ClaudeBot']) {
   check(robots.includes(`User-agent: ${bot}`), `robots.txt: missing ${bot}`);
 }
-check(robots.includes('Sitemap: https://soli-ways.online/sitemap.xml'), 'robots.txt: sitemap must use the canonical host');
+check(robots.includes('Sitemap: https://www.soli-ways.online/sitemap.xml'), 'robots.txt: sitemap must use the canonical host');
 
 // --- sitemap.xml ----------------------------------------------------------
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-check(locs.length === 2, `sitemap.xml: expected 2 URLs, found ${locs.length}`);
-check(locs.includes('https://soli-ways.online/'), 'sitemap.xml: missing homepage');
-check(locs.includes('https://soli-ways.online/en'), 'sitemap.xml: missing /en');
-check(!locs.includes('https://soli-ways.online/agenda'), 'sitemap.xml: noindex agenda must not be listed');
+check(locs.length === 8, `sitemap.xml: expected 8 URLs, found ${locs.length}`);
+check(locs.includes('https://www.soli-ways.online/'), 'sitemap.xml: missing homepage');
+check(locs.includes('https://www.soli-ways.online/en'), 'sitemap.xml: missing /en');
+check(locs.includes('https://www.soli-ways.online/programme'), 'sitemap.xml: missing /programme');
+check(locs.includes('https://www.soli-ways.online/themes'), 'sitemap.xml: missing /themes');
+check(locs.includes('https://www.soli-ways.online/hackathon'), 'sitemap.xml: missing /hackathon');
+check(locs.includes('https://www.soli-ways.online/en/programme'), 'sitemap.xml: missing /en/programme');
+check(locs.includes('https://www.soli-ways.online/en/themes'), 'sitemap.xml: missing /en/themes');
+check(locs.includes('https://www.soli-ways.online/en/hackathon'), 'sitemap.xml: missing /en/hackathon');
+check(!locs.includes('https://www.soli-ways.online/agenda'), 'sitemap.xml: noindex agenda must not be listed');
 check(new Set(locs).size === locs.length, 'sitemap.xml: duplicate URL entries found');
 check(!sitemap.includes('/en.html'), 'sitemap.xml: must not contain /en.html');
-check((sitemap.match(/hreflang="en"/g) || []).length === 2, 'sitemap.xml: expected hreflang alternates on both URLs');
-check((sitemap.match(/hreflang="fr"/g) || []).length === 2, 'sitemap.xml: expected French hreflang alternates on both URLs');
-check((sitemap.match(/hreflang="x-default"/g) || []).length === 2, 'sitemap.xml: expected x-default alternates on both URLs');
+check((sitemap.match(/hreflang="en"/g) || []).length === 8, 'sitemap.xml: expected hreflang alternates on all 8 URLs');
+check((sitemap.match(/hreflang="fr"/g) || []).length === 8, 'sitemap.xml: expected French hreflang alternates on all 8 URLs');
+check((sitemap.match(/hreflang="x-default"/g) || []).length === 8, 'sitemap.xml: expected x-default alternates on all 8 URLs');
 check(sitemap === fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), 'root and deployed sitemap copies must match');
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
 const today = new Date().toISOString().slice(0, 10);
-check(lastmods.length === 2 && lastmods.every((date) => date <= today), `sitemap.xml: lastmod must not be in the future (${lastmods.join(', ')})`);
+check(lastmods.length === 8 && lastmods.every((date) => date <= today), `sitemap.xml: lastmod must not be in the future (${lastmods.join(', ')})`);
 
 // --- llms.txt -------------------------------------------------------------
 const llms = read('llms.txt');
@@ -243,7 +299,10 @@ check(llms.includes('14:00 Morocco time (UTC+01:00)'), 'llms.txt: missing offici
 check(llms.includes('more than 1,000 people attended previous editions'), 'llms.txt: missing historical attendance context');
 check(llms.includes('soli-ways@soli-ways.online'), 'llms.txt: missing contact email');
 check(llms.includes('https://www.instagram.com/soli_ways/'), 'llms.txt: missing Instagram');
-check(llms.includes('https://soli-ways.online/en'), 'llms.txt: missing English page');
+check(llms.includes('https://www.soli-ways.online/en'), 'llms.txt: missing English page');
+check(llms.includes('https://www.soli-ways.online/programme'), 'llms.txt: missing programme page');
+check(llms.includes('https://www.soli-ways.online/themes'), 'llms.txt: missing themes page');
+check(llms.includes('https://www.soli-ways.online/hackathon'), 'llms.txt: missing hackathon page');
 check(!/^\s*MUST|TBD|TODO/im.test(llms), 'llms.txt: contains placeholder text');
 
 const llmsFull = read('llms-full.txt');
@@ -295,4 +354,4 @@ if (errors.length) {
   for (const error of errors) console.error(`error: ${error}`);
   process.exit(1);
 }
-console.log(`ok: ${pages.length} pages, ${linkTargets.size} internal targets, ${[...fragmentTargets.values()].reduce((total, count) => total + count, 0)} fragment links, sitemap ${locs.length} URLs`);
+console.log(`ok: ${pages.length + contentPages.length} pages, ${linkTargets.size} internal targets, ${[...fragmentTargets.values()].reduce((total, count) => total + count, 0)} fragment links, sitemap ${locs.length} URLs`);

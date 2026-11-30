@@ -14,7 +14,7 @@
 - Languages: French and English
 - Audience: General public, including high-school and university students, beginners, technology enthusiasts, developers and freelancers
 - Historical attendance: more than 1,000 people attended previous editions. This is a historical figure, not a 2027 registration or attendance count.
-- Official website: https://soli-ways.online/
+- Official website: https://www.soli-ways.online/
 
 ## About SOLIWAYS
 
@@ -45,10 +45,16 @@ The website identifies the two organizations above as partners. This summary doe
 
 - Email: soli-ways@soli-ways.online
 - Instagram: https://www.instagram.com/soli_ways/
-- French page (default language): https://soli-ways.online/
-- English page: https://soli-ways.online/en
-- AI-readable summary: https://soli-ways.online/llms.txt
-- Sitemap: https://soli-ways.online/sitemap.xml
+- French page (default language): https://www.soli-ways.online/
+- English page: https://www.soli-ways.online/en
+- Programme (FR): https://www.soli-ways.online/programme
+- Programme (EN): https://www.soli-ways.online/en/programme
+- Themes (FR): https://www.soli-ways.online/themes
+- Themes (EN): https://www.soli-ways.online/en/themes
+- Web hackathon (FR): https://www.soli-ways.online/hackathon
+- Web hackathon (EN): https://www.soli-ways.online/en/hackathon
+- AI-readable summary: https://www.soli-ways.online/llms.txt
+- Sitemap: https://www.soli-ways.online/sitemap.xml
 - SOLICODE website: https://solicode.co/
 - Artvot website: https://artvot.com/
 

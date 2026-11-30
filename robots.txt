@@ -1,4 +1,4 @@
-# robots.txt — https://soli-ways.online
+# robots.txt — https://www.soli-ways.online
 # Public marketing site for SOLIWAYS 2027.
 # Internal design-system files are not part of the public site.
 
@@ -52,5 +52,5 @@ User-agent: *
 Allow: /
 Disallow: /ui-kit/
 
-# AI-readable summary: https://soli-ways.online/llms.txt
-Sitemap: https://soli-ways.online/sitemap.xml
+# AI-readable summary: https://www.soli-ways.online/llms.txt
+Sitemap: https://www.soli-ways.online/sitemap.xml

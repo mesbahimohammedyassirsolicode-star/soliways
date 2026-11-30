@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 for (const [file, pageId] of [
-  ['index.html', 'https://soli-ways.online/#webpage'],
-  ['en.html', 'https://soli-ways.online/en#webpage'],
+  ['index.html', 'https://www.soli-ways.online/#webpage'],
+  ['en.html', 'https://www.soli-ways.online/en#webpage'],
 ]) {
   const filePath = path.join(__dirname, '..', 'frontend', file);
   const html = fs.readFileSync(filePath, 'utf8');
@@ -14,7 +14,7 @@ for (const [file, pageId] of [
   const graph = data['@graph'];
   const page = graph.find((node) => node['@id'] === pageId);
   const event = graph.find((node) => node['@type'] === 'Event');
-  const soliways = graph.find((node) => node['@id'] === 'https://soli-ways.online/#organization');
+  const soliways = graph.find((node) => node['@id'] === 'https://www.soli-ways.online/#organization');
   if (!page || !event || !soliways) throw new Error(`Required Organization/WebPage/Event entity missing in ${file}`);
 
   delete soliways.alternateName;
@@ -22,17 +22,17 @@ for (const [file, pageId] of [
     ? 'SOLIWAYS is the organizer of SOLIWAYS 2027, a technology event focused on digital technologies and knowledge sharing in Tangier, Morocco.'
     : 'SOLIWAYS organise SOLIWAYS 2027, un événement consacré aux technologies numériques et au partage des connaissances à Tanger, au Maroc.';
 
-  event.url = 'https://soli-ways.online/';
-  event.location = { '@id': 'https://soli-ways.online/#solicode-venue' };
+  event.url = 'https://www.soli-ways.online/';
+  event.location = { '@id': 'https://www.soli-ways.online/#solicode-venue' };
   page.mentions = [
-    { '@id': 'https://soli-ways.online/#solicode' },
-    { '@id': 'https://soli-ways.online/#artvot' },
+    { '@id': 'https://www.soli-ways.online/#solicode' },
+    { '@id': 'https://www.soli-ways.online/#artvot' },
   ];
 
   for (const entity of [
     {
       '@type': 'Place',
-      '@id': 'https://soli-ways.online/#solicode-venue',
+      '@id': 'https://www.soli-ways.online/#solicode-venue',
       name: 'SOLICODE',
       address: {
         '@type': 'PostalAddress',
@@ -43,7 +43,7 @@ for (const [file, pageId] of [
     },
     {
       '@type': 'Organization',
-      '@id': 'https://soli-ways.online/#solicode',
+      '@id': 'https://www.soli-ways.online/#solicode',
       name: 'SOLICODE',
       url: 'https://solicode.co/',
       description: isEnglish
@@ -52,7 +52,7 @@ for (const [file, pageId] of [
     },
     {
       '@type': 'Organization',
-      '@id': 'https://soli-ways.online/#artvot',
+      '@id': 'https://www.soli-ways.online/#artvot',
       name: 'Artvot',
       url: 'https://artvot.com/',
       description: isEnglish

@@ -34,10 +34,16 @@ The official registration link, participation terms and ticket price have not be
 
 - Email: soli-ways@soli-ways.online
 - Instagram: https://www.instagram.com/soli_ways/
-- French page (default language): https://soli-ways.online/
-- English page: https://soli-ways.online/en
-- Full AI-readable information: https://soli-ways.online/llms-full.txt
-- Sitemap: https://soli-ways.online/sitemap.xml
+- French page (default language): https://www.soli-ways.online/
+- English page: https://www.soli-ways.online/en
+- Programme (FR): https://www.soli-ways.online/programme
+- Programme (EN): https://www.soli-ways.online/en/programme
+- Themes (FR): https://www.soli-ways.online/themes
+- Themes (EN): https://www.soli-ways.online/en/themes
+- Web hackathon (FR): https://www.soli-ways.online/hackathon
+- Web hackathon (EN): https://www.soli-ways.online/en/hackathon
+- Full AI-readable information: https://www.soli-ways.online/llms-full.txt
+- Sitemap: https://www.soli-ways.online/sitemap.xml
 - SOLICODE: https://solicode.co/
 - Artvot: https://artvot.com/
 
