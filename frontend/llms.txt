@@ -42,6 +42,18 @@ The official registration link, participation terms and ticket price have not be
 - Themes (EN): https://www.soli-ways.online/en/themes
 - Web hackathon (FR): https://www.soli-ways.online/hackathon
 - Web hackathon (EN): https://www.soli-ways.online/en/hackathon
+- FAQ (FR): https://www.soli-ways.online/faq
+- FAQ (EN): https://www.soli-ways.online/en/faq
+- Registration (FR): https://www.soli-ways.online/inscription
+- Registration (EN): https://www.soli-ways.online/en/registration
+- Contact (FR): https://www.soli-ways.online/contact
+- Contact (EN): https://www.soli-ways.online/en/contact
+- Workshops (FR): https://www.soli-ways.online/ateliers
+- Workshops (EN): https://www.soli-ways.online/en/workshops
+- Speakers (FR): https://www.soli-ways.online/intervenants
+- Speakers (EN): https://www.soli-ways.online/en/speakers
+- Past editions (FR): https://www.soli-ways.online/editions-precedentes
+- Past editions (EN): https://www.soli-ways.online/en/past-editions
 - Full AI-readable information: https://www.soli-ways.online/llms-full.txt
 - Sitemap: https://www.soli-ways.online/sitemap.xml
 - SOLICODE: https://solicode.co/

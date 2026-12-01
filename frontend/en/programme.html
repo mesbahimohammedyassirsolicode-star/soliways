@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1323">
-  <title>SOLIWAYS 2027 Programme | 4 days in Tangier</title>
-  <meta name="description" content="Full SOLIWAYS 2027 programme in Tangier, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.">
+  <title>SOLIWAYS 2027 Programme | 4 days in Tangier, Morocco</title>
+  <meta name="description" content="Full SOLIWAYS 2027 programme in Tangier, Morocco, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.soli-ways.online/en/programme">
   <link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/programme">
@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/programme">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.soli-ways.online/en/programme">
-  <meta property="og:title" content="SOLIWAYS 2027 Programme | 4 days in Tangier">
-  <meta property="og:description" content="Full SOLIWAYS 2027 programme in Tangier, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.">
+  <meta property="og:title" content="SOLIWAYS 2027 Programme | 4 days in Tangier, Morocco">
+  <meta property="og:description" content="Full SOLIWAYS 2027 programme in Tangier, Morocco, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.">
   <meta property="og:image" content="https://www.soli-ways.online/assets/img/og-soliways-2027.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,12 +22,15 @@
   <meta property="og:image:alt" content="SOLIWAYS 2027 - IT Event and Web Hackathon in Tangier, 13-16 April 2027">
   <meta property="og:site_name" content="SOLIWAYS 2027">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SOLIWAYS 2027 Programme | 4 days in Tangier">
-  <meta name="twitter:description" content="Full SOLIWAYS 2027 programme in Tangier, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.">
+  <meta name="twitter:title" content="SOLIWAYS 2027 Programme | 4 days in Tangier, Morocco">
+  <meta name="twitter:description" content="Full SOLIWAYS 2027 programme in Tangier, Morocco, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.">
   <meta name="twitter:image" content="https://www.soli-ways.online/assets/img/og-soliways-2027.png">
   <meta name="twitter:image:alt" content="SOLIWAYS 2027 - IT Event and Web Hackathon in Tangier, 13-16 April 2027">
   <link rel="icon" type="image/png" href="/assets/img/logo-s.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo-s.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +81,12 @@
       "url": "https://www.soli-ways.online/",
       "description": "SOLIWAYS organizes SOLIWAYS 2027, a four-day event about digital technologies and knowledge sharing in Tangier, Morocco.",
       "email": "soli-ways@soli-ways.online",
-      "logo": "https://www.soli-ways.online/assets/img/logo.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.soli-ways.online/assets/img/logo.png",
+        "width": 1024,
+        "height": 1024
+      },
       "sameAs": ["https://www.instagram.com/soli_ways/"]
     },
     {
@@ -92,14 +100,17 @@
     },
     {
       "@type": "WebPage",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "@id": "https://www.soli-ways.online/en/programme#webpage",
       "url": "https://www.soli-ways.online/en/programme",
-      "name": "SOLIWAYS 2027 Programme | 4 days in Tangier",
-      "description": "Full SOLIWAYS 2027 programme in Tangier, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.",
+      "name": "SOLIWAYS 2027 Programme | 4 days in Tangier, Morocco",
+      "description": "Full SOLIWAYS 2027 programme in Tangier, Morocco, 13 to 16 April 2027: opening, six workshops, meetups, talks and a web hackathon.",
       "isPartOf": {"@id": "https://www.soli-ways.online/#website"},
       "about": {"@id": "https://www.soli-ways.online/#event"},
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://www.soli-ways.online/en/programme#breadcrumb"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -113,7 +124,8 @@
       "@type": "Place",
       "@id": "https://www.soli-ways.online/#solicode-venue",
       "name": "SOLICODE",
-      "address": {"@type": "PostalAddress", "addressLocality": "Tangier", "addressCountry": "Morocco"}
+      "address": {"@type": "PostalAddress", "addressLocality": "Tangier", "addressCountry": "MA"},
+      "sameAs": "https://solicode.co/"
     },
     {
       "@type": "Event",
@@ -137,12 +149,14 @@
 <body>
   <div class="wrap">
     <header class="site-header">
-      <a class="brand" href="/en"><img src="/assets/img/logo-s.png" alt="SOLIWAYS logo"> SOLIWAYS 2027</a>
+      <a class="brand" href="/en"><img src="/assets/img/logo-s.png" width="366" height="343" alt="SOLIWAYS logo"> SOLIWAYS 2027</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/en">Home</a>
         <a href="/en/programme" aria-current="page">Programme</a>
         <a href="/en/themes">Themes</a>
         <a href="/en/hackathon">Hackathon</a>
+        <a href="/en/registration">Registration</a>
+        <a href="/en/faq">FAQ</a>
         <a class="lang" href="/programme" lang="fr">Français</a>
       </nav>
     </header>
@@ -176,7 +190,7 @@
         <article class="day" id="day-2">
           <p class="date">Day 02 · April 14, 2027</p>
           <h2 id="day-2-title">Specialized Workshops &amp; Opportunities Forum</h2>
-          <p>A day dedicated to hands-on learning and discovering new tools and technologies through workshops led by specialized speakers. The workshops cover the event's six themes.</p>
+          <p>A day dedicated to hands-on learning and discovering new tools and technologies. Six workshops on the event's six themes, plus a jobs and internships forum.</p>
           <ul>
             <li>Workshop — Web Development</li>
             <li>Workshop — Artificial Intelligence</li>
@@ -234,11 +248,17 @@
         <a href="/en/programme">Programme</a>
         <a href="/en/themes">Themes</a>
         <a href="/en/hackathon">Hackathon</a>
+        <a href="/en/workshops">Workshops</a>
+        <a href="/en/speakers">Speakers</a>
+        <a href="/en/registration">Registration</a>
+        <a href="/en/faq">FAQ</a>
+        <a href="/en/past-editions">Past editions</a>
+        <a href="/en/contact">Contact</a>
         <a href="/programme" lang="fr">Version française</a>
       </nav>
       <p>SOLIWAYS 2027 · April 13 – 16, 2027 · SOLICODE, Tangier, Morocco · Organized by SOLIWAYS.</p>
       <p>Contact: <a href="mailto:soli-ways@soli-ways.online">soli-ways@soli-ways.online</a> · Instagram: <a href="https://www.instagram.com/soli_ways/">@soli_ways</a> · Partners: <a href="https://solicode.co/">SOLICODE</a> and <a href="https://artvot.com/">Artvot</a>.</p>
-      <p>Last updated: 30 November 2026.</p>
+      <p>Last updated: 1 December 2026.</p>
     </footer>
   </div>
 </body>

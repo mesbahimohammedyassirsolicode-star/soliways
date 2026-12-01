@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1323">
   <title>Les 6 thématiques SOLIWAYS 2027 | Tanger</title>
-  <meta name="description" content="Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.">
+  <meta name="description" content="Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger, Maroc : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.soli-ways.online/themes">
   <link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/themes">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.soli-ways.online/themes">
   <meta property="og:title" content="Les 6 thématiques SOLIWAYS 2027 | Tanger">
-  <meta property="og:description" content="Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.">
+  <meta property="og:description" content="Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger, Maroc : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.">
   <meta property="og:image" content="https://www.soli-ways.online/assets/img/og-soliways-2027.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,12 +22,15 @@
   <meta property="og:image:alt" content="SOLIWAYS 2027 - Événement IT et Hackathon Web à Tanger, 13-16 avril 2027">
   <meta property="og:site_name" content="SOLIWAYS 2027">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Les 6 thématiques SOLIWAYS 2027 | Tanger">
-  <meta name="twitter:description" content="Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.">
+  <meta name="twitter:description" content="Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger, Maroc : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.">
   <meta name="twitter:image" content="https://www.soli-ways.online/assets/img/og-soliways-2027.png">
   <meta name="twitter:image:alt" content="SOLIWAYS 2027 - Événement IT et Hackathon Web à Tanger, 13-16 avril 2027">
   <link rel="icon" type="image/png" href="/assets/img/logo-s.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo-s.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +82,12 @@
       "url": "https://www.soli-ways.online/",
       "description": "SOLIWAYS organise SOLIWAYS 2027, un événement consacré aux technologies numériques et au partage des connaissances à Tanger, au Maroc.",
       "email": "soli-ways@soli-ways.online",
-      "logo": "https://www.soli-ways.online/assets/img/logo.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.soli-ways.online/assets/img/logo.png",
+        "width": 1024,
+        "height": 1024
+      },
       "sameAs": ["https://www.instagram.com/soli_ways/"]
     },
     {
@@ -93,14 +101,17 @@
     },
     {
       "@type": "WebPage",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "@id": "https://www.soli-ways.online/themes#webpage",
       "url": "https://www.soli-ways.online/themes",
       "name": "Les 6 thématiques SOLIWAYS 2027 | Tanger",
-      "description": "Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.",
+      "description": "Découvrez les 6 thématiques de SOLIWAYS 2027 à Tanger, Maroc : développement web, IA, agents IA, cybersécurité, freelance et automatisation n8n.",
       "isPartOf": {"@id": "https://www.soli-ways.online/#website"},
       "about": {"@id": "https://www.soli-ways.online/#event"},
-      "inLanguage": "fr"
+      "inLanguage": "fr",
+      "breadcrumb": {
+        "@id": "https://www.soli-ways.online/themes#breadcrumb"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +125,8 @@
       "@type": "Place",
       "@id": "https://www.soli-ways.online/#solicode-venue",
       "name": "SOLICODE",
-      "address": {"@type": "PostalAddress", "addressLocality": "Tanger", "addressCountry": "Maroc"}
+      "address": {"@type": "PostalAddress", "addressLocality": "Tanger", "addressCountry": "MA"},
+      "sameAs": "https://solicode.co/"
     },
     {
       "@type": "Event",
@@ -138,12 +150,14 @@
 <body>
   <div class="wrap">
     <header class="site-header">
-      <a class="brand" href="/"><img src="/assets/img/logo-s.png" alt="Logo SOLIWAYS"> SOLIWAYS 2027</a>
+      <a class="brand" href="/"><img src="/assets/img/logo-s.png" width="366" height="343" alt="Logo SOLIWAYS"> SOLIWAYS 2027</a>
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="/">Accueil</a>
         <a href="/programme">Programme</a>
         <a href="/themes" aria-current="page">Thématiques</a>
         <a href="/hackathon">Hackathon</a>
+        <a href="/inscription">Inscription</a>
+        <a href="/faq">FAQ</a>
         <a class="lang" href="/en/themes" lang="en">English</a>
       </nav>
     </header>
@@ -203,11 +217,17 @@
         <a href="/programme">Programme</a>
         <a href="/themes">Thématiques</a>
         <a href="/hackathon">Hackathon</a>
+        <a href="/ateliers">Ateliers</a>
+        <a href="/intervenants">Intervenants</a>
+        <a href="/inscription">Inscription</a>
+        <a href="/faq">FAQ</a>
+        <a href="/editions-precedentes">Éditions précédentes</a>
+        <a href="/contact">Contact</a>
         <a href="/en/themes" lang="en">English version</a>
       </nav>
       <p>SOLIWAYS 2027 · 13 – 16 avril 2027 · SOLICODE, Tanger, Maroc · Organisé par SOLIWAYS.</p>
       <p>Contact : <a href="mailto:soli-ways@soli-ways.online">soli-ways@soli-ways.online</a> · Instagram : <a href="https://www.instagram.com/soli_ways/">@soli_ways</a> · Partenaires : <a href="https://solicode.co/">SOLICODE</a> et <a href="https://artvot.com/">Artvot</a>.</p>
-      <p>Dernière mise à jour : 30 novembre 2026.</p>
+      <p>Dernière mise à jour : 1er décembre 2026.</p>
     </footer>
   </div>
 </body>

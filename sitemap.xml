@@ -10,24 +10,66 @@
   </url>
   <url>
     <loc>https://www.soli-ways.online/programme</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/programme"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/programme"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/programme"/>
   </url>
   <url>
     <loc>https://www.soli-ways.online/themes</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/themes"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/themes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/themes"/>
   </url>
   <url>
     <loc>https://www.soli-ways.online/hackathon</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/hackathon"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/hackathon"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/hackathon"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/faq</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/faq"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/inscription</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/inscription"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/registration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/inscription"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/contact</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/contact"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/ateliers</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/ateliers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/workshops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/ateliers"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/intervenants</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/intervenants"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/speakers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/intervenants"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/editions-precedentes</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/editions-precedentes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/past-editions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/editions-precedentes"/>
   </url>
   <url>
     <loc>https://www.soli-ways.online/en</loc>
@@ -38,23 +80,65 @@
   </url>
   <url>
     <loc>https://www.soli-ways.online/en/programme</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/programme"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/programme"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/programme"/>
   </url>
   <url>
     <loc>https://www.soli-ways.online/en/themes</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/themes"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/themes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/themes"/>
   </url>
   <url>
     <loc>https://www.soli-ways.online/en/hackathon</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/hackathon"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/hackathon"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/hackathon"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/en/faq</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/faq"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/en/registration</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/inscription"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/registration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/inscription"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/en/contact</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/contact"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/en/workshops</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/ateliers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/workshops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/ateliers"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/en/speakers</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/intervenants"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/speakers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/intervenants"/>
+  </url>
+  <url>
+    <loc>https://www.soli-ways.online/en/past-editions</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.soli-ways.online/editions-precedentes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.soli-ways.online/en/past-editions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.soli-ways.online/editions-precedentes"/>
   </url>
 </urlset>

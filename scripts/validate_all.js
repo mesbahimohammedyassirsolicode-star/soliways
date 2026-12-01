@@ -185,7 +185,19 @@ const contentPages = [
   { file: 'hackathon.html', lang: 'fr', canonical: 'https://www.soli-ways.online/hackathon', alt: 'https://www.soli-ways.online/en/hackathon' },
   { file: 'en/programme.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/programme', alt: 'https://www.soli-ways.online/programme' },
   { file: 'en/themes.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/themes', alt: 'https://www.soli-ways.online/themes' },
-  { file: 'en/hackathon.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/hackathon', alt: 'https://www.soli-ways.online/hackathon' }
+  { file: 'en/hackathon.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/hackathon', alt: 'https://www.soli-ways.online/hackathon' },
+  { file: 'faq.html', lang: 'fr', canonical: 'https://www.soli-ways.online/faq', alt: 'https://www.soli-ways.online/en/faq' },
+  { file: 'inscription.html', lang: 'fr', canonical: 'https://www.soli-ways.online/inscription', alt: 'https://www.soli-ways.online/en/registration' },
+  { file: 'contact.html', lang: 'fr', canonical: 'https://www.soli-ways.online/contact', alt: 'https://www.soli-ways.online/en/contact' },
+  { file: 'ateliers.html', lang: 'fr', canonical: 'https://www.soli-ways.online/ateliers', alt: 'https://www.soli-ways.online/en/workshops' },
+  { file: 'intervenants.html', lang: 'fr', canonical: 'https://www.soli-ways.online/intervenants', alt: 'https://www.soli-ways.online/en/speakers' },
+  { file: 'editions-precedentes.html', lang: 'fr', canonical: 'https://www.soli-ways.online/editions-precedentes', alt: 'https://www.soli-ways.online/en/past-editions' },
+  { file: 'en/faq.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/faq', alt: 'https://www.soli-ways.online/faq' },
+  { file: 'en/registration.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/registration', alt: 'https://www.soli-ways.online/inscription' },
+  { file: 'en/contact.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/contact', alt: 'https://www.soli-ways.online/contact' },
+  { file: 'en/workshops.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/workshops', alt: 'https://www.soli-ways.online/ateliers' },
+  { file: 'en/speakers.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/speakers', alt: 'https://www.soli-ways.online/intervenants' },
+  { file: 'en/past-editions.html', lang: 'en', canonical: 'https://www.soli-ways.online/en/past-editions', alt: 'https://www.soli-ways.online/editions-precedentes' }
 ];
 for (const contentPage of contentPages) {
   const html = read(contentPage.file);
@@ -216,6 +228,18 @@ for (const contentPage of contentPages) {
       check(contentPageNode && contentPageNode.url === contentPage.canonical && contentPageNode.inLanguage === contentPage.lang, `${label}: WebPage URL/language must match its canonical page`);
       const contentEvent = contentGraph.find((node) => node['@type'] === 'Event');
       check(contentEvent && contentEvent['@id'] === 'https://www.soli-ways.online/#event' && contentEvent.startDate === '2027-04-13T14:00:00+01:00' && contentEvent.endDate === '2027-04-16', `${label}: Event must use the shared event entity and official dates`);
+      // FAQ pages must carry a FAQPage whose questions/answers match the visible HTML verbatim.
+      if (contentPage.file === 'faq.html' || contentPage.file === 'en/faq.html') {
+        const contentFaq = contentGraph.find((node) => node['@type'] === 'FAQPage');
+        check(contentFaq && Array.isArray(contentFaq.mainEntity) && contentFaq.mainEntity.length === 8, `${label}: FAQPage must contain the 8 visible FAQ questions`);
+        if (contentFaq && Array.isArray(contentFaq.mainEntity)) {
+          const visibleHtml = html.replace(contentJsonLd[0][0], '');
+          for (const question of contentFaq.mainEntity) {
+            check(question['@type'] === 'Question' && visibleHtml.includes(question.name), `${label}: FAQ question is missing from visible content: ${question.name}`);
+            check(question.acceptedAnswer && question.acceptedAnswer['@type'] === 'Answer' && visibleHtml.includes(question.acceptedAnswer.text), `${label}: FAQ answer does not match visible content for: ${question.name}`);
+          }
+        }
+      }
     }
   }
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -225,19 +249,8 @@ for (const contentPage of contentPages) {
   }
 }
 
-// This standalone French agenda is intentionally excluded until an equivalent
-// English page is published and reciprocal language alternates can be added.
-const agenda = read('agenda.html');
-check(/^<!doctype html>/i.test(agenda), 'agenda.html: missing HTML5 doctype');
-check(/<html lang="fr"/.test(agenda), 'agenda.html: document language must be fr');
-check(/<meta name="viewport" content="width=device-width/i.test(agenda), 'agenda.html: missing mobile viewport metadata');
-check(/<meta name="robots" content="noindex, follow">/.test(agenda), 'agenda.html: must remain excluded from indexing until translated');
-check(agenda.includes('<link rel="canonical" href="https://www.soli-ways.online/agenda">'), 'agenda.html: canonical must use the clean URL');
-const agendaTitle = agenda.match(/<title>([^<]+)<\/title>/);
-check(agendaTitle && agendaTitle[1].length >= 30 && agendaTitle[1].length <= 65, 'agenda.html: missing or unsuitable title');
-const agendaDescription = agenda.match(/<meta name="description" content="([^"]+)"/);
-check(agendaDescription && agendaDescription[1].length >= 70 && agendaDescription[1].length <= 165, 'agenda.html: missing or unsuitable description');
-check(agenda.includes('14 h (UTC+01:00)'), 'agenda.html: official opening time is missing');
+// agenda.html was deleted on 2026-11-30 as a duplicate of /programme
+// (noindex, FR-only, unlinked); there is no standalone agenda page anymore.
 
 // Resolve clean URLs the same way Vercel does.
 function resolveTarget(target) {
@@ -256,7 +269,7 @@ for (const target of linkTargets) {
 // --- Canonical host consistency ------------------------------------------
 // Canonical host is www: apex 308-redirects to www (verified live 2026-11-30).
 // No live file may contain an apex-host URL.
-for (const file of ['index.html', 'en.html', 'programme.html', 'themes.html', 'hackathon.html', 'en/programme.html', 'en/themes.html', 'en/hackathon.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+for (const file of ['index.html', 'en.html', 'programme.html', 'themes.html', 'hackathon.html', 'faq.html', 'inscription.html', 'contact.html', 'ateliers.html', 'intervenants.html', 'editions-precedentes.html', 'en/programme.html', 'en/themes.html', 'en/hackathon.html', 'en/faq.html', 'en/registration.html', 'en/contact.html', 'en/workshops.html', 'en/speakers.html', 'en/past-editions.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
   const content = read(file);
   check(!/https:\/\/soli-ways\.online/.test(content), `${file}: contains apex host, must use www.soli-ways.online`);
   check(content.includes('www.soli-ways.online') || file === '404.html', `${file}: missing www host`);
@@ -272,7 +285,7 @@ check(robots.includes('Sitemap: https://www.soli-ways.online/sitemap.xml'), 'rob
 // --- sitemap.xml ----------------------------------------------------------
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-check(locs.length === 8, `sitemap.xml: expected 8 URLs, found ${locs.length}`);
+check(locs.length === 20, `sitemap.xml: expected 20 URLs, found ${locs.length}`);
 check(locs.includes('https://www.soli-ways.online/'), 'sitemap.xml: missing homepage');
 check(locs.includes('https://www.soli-ways.online/en'), 'sitemap.xml: missing /en');
 check(locs.includes('https://www.soli-ways.online/programme'), 'sitemap.xml: missing /programme');
@@ -281,16 +294,27 @@ check(locs.includes('https://www.soli-ways.online/hackathon'), 'sitemap.xml: mis
 check(locs.includes('https://www.soli-ways.online/en/programme'), 'sitemap.xml: missing /en/programme');
 check(locs.includes('https://www.soli-ways.online/en/themes'), 'sitemap.xml: missing /en/themes');
 check(locs.includes('https://www.soli-ways.online/en/hackathon'), 'sitemap.xml: missing /en/hackathon');
-check(!locs.includes('https://www.soli-ways.online/agenda'), 'sitemap.xml: noindex agenda must not be listed');
+check(locs.includes('https://www.soli-ways.online/faq'), 'sitemap.xml: missing /faq');
+check(locs.includes('https://www.soli-ways.online/inscription'), 'sitemap.xml: missing /inscription');
+check(locs.includes('https://www.soli-ways.online/contact'), 'sitemap.xml: missing /contact');
+check(locs.includes('https://www.soli-ways.online/ateliers'), 'sitemap.xml: missing /ateliers');
+check(locs.includes('https://www.soli-ways.online/intervenants'), 'sitemap.xml: missing /intervenants');
+check(locs.includes('https://www.soli-ways.online/editions-precedentes'), 'sitemap.xml: missing /editions-precedentes');
+check(locs.includes('https://www.soli-ways.online/en/faq'), 'sitemap.xml: missing /en/faq');
+check(locs.includes('https://www.soli-ways.online/en/registration'), 'sitemap.xml: missing /en/registration');
+check(locs.includes('https://www.soli-ways.online/en/contact'), 'sitemap.xml: missing /en/contact');
+check(locs.includes('https://www.soli-ways.online/en/workshops'), 'sitemap.xml: missing /en/workshops');
+check(locs.includes('https://www.soli-ways.online/en/speakers'), 'sitemap.xml: missing /en/speakers');
+check(locs.includes('https://www.soli-ways.online/en/past-editions'), 'sitemap.xml: missing /en/past-editions');
 check(new Set(locs).size === locs.length, 'sitemap.xml: duplicate URL entries found');
 check(!sitemap.includes('/en.html'), 'sitemap.xml: must not contain /en.html');
-check((sitemap.match(/hreflang="en"/g) || []).length === 8, 'sitemap.xml: expected hreflang alternates on all 8 URLs');
-check((sitemap.match(/hreflang="fr"/g) || []).length === 8, 'sitemap.xml: expected French hreflang alternates on all 8 URLs');
-check((sitemap.match(/hreflang="x-default"/g) || []).length === 8, 'sitemap.xml: expected x-default alternates on all 8 URLs');
+check((sitemap.match(/hreflang="en"/g) || []).length === 20, 'sitemap.xml: expected hreflang alternates on all 20 URLs');
+check((sitemap.match(/hreflang="fr"/g) || []).length === 20, 'sitemap.xml: expected French hreflang alternates on all 20 URLs');
+check((sitemap.match(/hreflang="x-default"/g) || []).length === 20, 'sitemap.xml: expected x-default alternates on all 20 URLs');
 check(sitemap === fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), 'root and deployed sitemap copies must match');
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
 const today = new Date().toISOString().slice(0, 10);
-check(lastmods.length === 8 && lastmods.every((date) => date <= today), `sitemap.xml: lastmod must not be in the future (${lastmods.join(', ')})`);
+check(lastmods.length === 20 && lastmods.every((date) => date <= today), `sitemap.xml: lastmod must not be in the future (${lastmods.join(', ')})`);
 
 // --- llms.txt -------------------------------------------------------------
 const llms = read('llms.txt');
@@ -303,12 +327,27 @@ check(llms.includes('https://www.soli-ways.online/en'), 'llms.txt: missing Engli
 check(llms.includes('https://www.soli-ways.online/programme'), 'llms.txt: missing programme page');
 check(llms.includes('https://www.soli-ways.online/themes'), 'llms.txt: missing themes page');
 check(llms.includes('https://www.soli-ways.online/hackathon'), 'llms.txt: missing hackathon page');
+check(llms.includes('https://www.soli-ways.online/faq'), 'llms.txt: missing FAQ page');
+check(llms.includes('https://www.soli-ways.online/en/faq'), 'llms.txt: missing English FAQ page');
+check(llms.includes('https://www.soli-ways.online/inscription'), 'llms.txt: missing registration page');
+check(llms.includes('https://www.soli-ways.online/en/registration'), 'llms.txt: missing English registration page');
+check(llms.includes('https://www.soli-ways.online/contact'), 'llms.txt: missing contact page');
+check(llms.includes('https://www.soli-ways.online/en/contact'), 'llms.txt: missing English contact page');
+check(llms.includes('https://www.soli-ways.online/ateliers'), 'llms.txt: missing workshops page');
+check(llms.includes('https://www.soli-ways.online/en/workshops'), 'llms.txt: missing English workshops page');
+check(llms.includes('https://www.soli-ways.online/intervenants'), 'llms.txt: missing speakers page');
+check(llms.includes('https://www.soli-ways.online/en/speakers'), 'llms.txt: missing English speakers page');
+check(llms.includes('https://www.soli-ways.online/editions-precedentes'), 'llms.txt: missing past editions page');
+check(llms.includes('https://www.soli-ways.online/en/past-editions'), 'llms.txt: missing English past editions page');
 check(!/^\s*MUST|TBD|TODO/im.test(llms), 'llms.txt: contains placeholder text');
 
 const llmsFull = read('llms-full.txt');
 check(llmsFull.includes('2027-04-13T14:00:00+01:00'), 'llms-full.txt: incorrect or missing event start');
 check(llmsFull.includes('more than 1,000 people attended previous editions'), 'llms-full.txt: missing historical attendance context');
 check(!llmsFull.includes('2027-04-13T09:00:00') && !llmsFull.includes('2027-04-16T18:00:00'), 'llms-full.txt: contains unconfirmed event times');
+for (const newUrl of ['https://www.soli-ways.online/faq', 'https://www.soli-ways.online/en/faq', 'https://www.soli-ways.online/inscription', 'https://www.soli-ways.online/en/registration', 'https://www.soli-ways.online/contact', 'https://www.soli-ways.online/en/contact', 'https://www.soli-ways.online/ateliers', 'https://www.soli-ways.online/en/workshops', 'https://www.soli-ways.online/intervenants', 'https://www.soli-ways.online/en/speakers', 'https://www.soli-ways.online/editions-precedentes', 'https://www.soli-ways.online/en/past-editions']) {
+  check(llmsFull.includes(newUrl), `llms-full.txt: missing ${newUrl}`);
+}
 
 const appJs = fs.readFileSync(path.join(frontend, 'assets', 'js', 'app.js'), 'utf8');
 check(appJs.includes("Date.parse('2027-04-13T14:00:00+01:00')"), 'countdown: target must be the official event opening time');

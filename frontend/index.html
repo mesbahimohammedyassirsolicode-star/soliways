@@ -100,7 +100,7 @@
       "@id": "https://www.soli-ways.online/#webpage",
       "url": "https://www.soli-ways.online/",
       "name": "SOLIWAYS 2027 | Événement IT & Hackathon Web à Tanger",
-      "description": "SOLIWAYS 2027, événement technologique à SOLICODE, Tanger, du 13 au 16 avril 2027. Ouverture le 13 avril à 14 h, heure du Maroc (UTC+01:00).",
+      "description": "SOLIWAYS 2027 : événement technologique à SOLICODE, Tanger, du 13 au 16 avril 2027. Ouverture le 13 avril à 14 h, heure du Maroc (UTC+01:00).",
       "isPartOf": {
         "@id": "https://www.soli-ways.online/#website"
       },
@@ -306,6 +306,8 @@
             <a @click="closeMobile()" href="#pourquoi-participer" class="soli-nav-link" :class="activeSection === 'pourquoi-participer' ? 'is-active' : ''" :aria-current="activeSection === 'pourquoi-participer' ? 'location' : null">Pourquoi participer</a>
             <a @click="closeMobile()" href="#pratique" class="soli-nav-link" :class="activeSection === 'pratique' ? 'is-active' : ''" :aria-current="activeSection === 'pratique' ? 'location' : null">Infos pratiques</a>
             <a @click="closeMobile()" href="#partenaires" class="soli-nav-link" :class="activeSection === 'partenaires' ? 'is-active' : ''" :aria-current="activeSection === 'partenaires' ? 'location' : null">Partenaires</a>
+            <a @click="closeMobile()" href="/inscription" class="soli-nav-link">Inscription</a>
+            <a @click="closeMobile()" href="/faq" class="soli-nav-link">FAQ</a>
           </div>
           <div class="soli-nav-actions">
             <div class="soli-language" aria-label="Language"><span class="soli-language-current" aria-current="page">FR</span><span class="soli-language-divider" aria-hidden="true">|</span><a @click="closeMobile()" href="/en" class="soli-language-link">EN</a></div>
@@ -351,18 +353,19 @@
         </div>
 
         <!-- Live Alpine.js Countdown Timer -->
+        <!-- Countdown initial values are a snapshot as of 30 Nov 2026; Alpine.js updates them live. -->
         <div class="max-w-xl mx-auto pt-4" x-data="countdown">
           <div class="grid grid-cols-4 gap-3 sm:gap-4 p-4 rounded-3xl bg-dark-surface/80 border border-dark-border shadow-card-dark backdrop-blur">
             <div class="p-2 sm:p-3">
-              <span class="block font-heading font-black text-2xl sm:text-4xl text-primary tabular-nums" x-text="days">00</span>
+              <span class="block font-heading font-black text-2xl sm:text-4xl text-primary tabular-nums" x-text="days">134</span>
               <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Jours</span>
             </div>
             <div class="p-2 sm:p-3 border-l border-dark-border/60">
-              <span class="block font-heading font-black text-2xl sm:text-4xl text-white tabular-nums" x-text="hours">00</span>
+              <span class="block font-heading font-black text-2xl sm:text-4xl text-white tabular-nums" x-text="hours">01</span>
               <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Heures</span>
             </div>
             <div class="p-2 sm:p-3 border-l border-dark-border/60">
-              <span class="block font-heading font-black text-2xl sm:text-4xl text-white tabular-nums" x-text="minutes">00</span>
+              <span class="block font-heading font-black text-2xl sm:text-4xl text-white tabular-nums" x-text="minutes">45</span>
               <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Minutes</span>
             </div>
             <div class="p-2 sm:p-3 border-l border-dark-border/60">
@@ -505,7 +508,7 @@
       activeDay: 0,
       days: [
         { id: '01', dayLabel: 'JOUR 01', date: '13 AVRIL', dateLabel: '13 AVRIL 2027', shortTitle: 'Ouverture & Networking', title: 'Ouverture & Networking', description: 'Lancement officiel de SOLIWAYS 2027 dans une atmosphère dédiée à la technologie, aux échanges et à la découverte des opportunités.', bullets: ['Accueil des partenaires et sponsors.', &quot;Cérémonie officielle d'ouverture.&quot;, 'Présentation de SOLIWAYS, de ses objectifs et de son programme.', &quot;Échanges autour des dernières évolutions de l'intelligence artificielle.&quot;, 'Networking entre les partenaires.'] },
-        { id: '02', dayLabel: 'JOUR 02', date: '14 AVRIL', dateLabel: '14 AVRIL 2027', shortTitle: 'Ateliers & Forum', title: 'Ateliers spécialisés & Forum des opportunités', description: 'Une journée consacrée à l’apprentissage pratique et à la découverte de nouveaux outils et technologies à travers des ateliers encadrés par des intervenants spécialisés. Les ateliers : Développement Web, Intelligence Artificielle, AI Agents, Cybersécurité, Freelance & Entrepreneuriat IT et AI Automation — n8n.', bullets: ['Atelier — Développement Web', 'Atelier — Intelligence Artificielle', 'Atelier — AI Agents', 'Atelier — Cybersécurité', 'Atelier — Freelance & Entrepreneuriat IT', 'Atelier — AI Automation — n8n', &quot;Forum Emploi & Stage — Rencontres directes avec les entreprises pour découvrir les opportunités de stages et d'emploi, comprendre les attentes du marché et développer son réseau professionnel.&quot;] },
+        { id: '02', dayLabel: 'JOUR 02', date: '14 AVRIL', dateLabel: '14 AVRIL 2027', shortTitle: 'Ateliers & Forum', title: 'Ateliers spécialisés & Forum des opportunités', description: 'Une journée consacrée à l’apprentissage pratique et à la découverte de nouveaux outils et technologies à travers six ateliers thématiques. Les ateliers : Développement Web, Intelligence Artificielle, AI Agents, Cybersécurité, Freelance & Entrepreneuriat IT et AI Automation — n8n.', bullets: ['Atelier — Développement Web', 'Atelier — Intelligence Artificielle', 'Atelier — AI Agents', 'Atelier — Cybersécurité', 'Atelier — Freelance & Entrepreneuriat IT', 'Atelier — AI Automation — n8n', &quot;Forum Emploi & Stage — Rencontres directes avec les entreprises pour découvrir les opportunités de stages et d'emploi, comprendre les attentes du marché et développer son réseau professionnel.&quot;] },
         { id: '03', dayLabel: 'JOUR 03', date: '15 AVRIL', dateLabel: '15 AVRIL 2027', shortTitle: 'Meetups & Conférences', title: 'Meetups, Speakers & Conférences', description: 'Un espace d’échange et de découverte réunissant étudiants, passionnés du numérique, professionnels et entreprises.', bullets: ['Meetups autour des projets et expériences technologiques.', 'Rencontres et échanges entre participants et professionnels.', &quot;Conférences sur l'Intelligence Artificielle.&quot;, 'Interventions autour de la Cybersécurité.', 'Partage d’expériences et découverte des nouvelles tendances du numérique.'] },
         { id: '04', dayLabel: 'JOUR 04', date: '16 AVRIL', dateLabel: '16 AVRIL 2027', shortTitle: 'Hackathon', title: 'Hackathon — From Ideas to Solutions', description: 'Un défi collaboratif qui rassemble les participants en équipes afin de transformer leurs idées en solutions numériques et prototypes concrets.', bullets: ['Constitution des équipes et sélection des idées.', 'Identification des problématiques et conception des solutions.', 'Développement des prototypes.', 'Présentation des projets devant un jury.', 'Évaluation et sélection des équipes gagnantes.', 'Remise des prix et célébration des réalisations.'] }
       ],
@@ -543,8 +546,7 @@
             <div class="pr-panel-inner">
               <div class="pr-heading"><span class="pr-number" aria-hidden="true" x-text="selectedDay.id">01</span><div class="pr-info"><p class="pr-date-label" x-text="selectedDay.dateLabel">13 AVRIL 2027</p><h3 class="pr-title" x-text="selectedDay.title">Ouverture &amp; Networking</h3></div><span class="pr-edition">SOLIWAYS / 2027</span></div>
               <p class="pr-description" x-text="selectedDay.description">Lancement officiel de SOLIWAYS 2027 dans une atmosphère dédiée à la technologie, aux échanges et à la découverte des opportunités.</p>
-              <ul class="pr-bullets"><template x-for="(bullet, index) in selectedDay.bullets" :key="`${selectedDay.id}-${index}`"><li class="pr-bullet"><span class="pr-check" aria-hidden="true">&#10003;</span><span x-text="bullet"></span></li></template></ul>
-            </div>
+              <ul class="pr-bullets"><template x-for="(bullet, index) in selectedDay.bullets" :key="`${selectedDay.id}-${index}`"><li class="pr-bullet"><span class="pr-check" aria-hidden="true">&#10003;</span><span x-text="bullet"></span></li></template></ul>            </div>
             <footer class="pr-footer"><span class="pr-motto"><i class="pr-dot" aria-hidden="true"></i> APPRENDRE · ÉCHANGER · CRÉER</span><span x-text="`${selectedDay.id} / ${String(days.length).padStart(2, '0')}`">01 / 04</span></footer>
           </article>
         </div>
@@ -939,6 +941,12 @@
             <li><a href="/programme" class="hover:text-primary transition">Programme officiel (4 jours)</a></li>
             <li><a href="/themes" class="hover:text-primary transition">Les 6 thématiques</a></li>
             <li><a href="/hackathon" class="hover:text-primary transition">Hackathon web</a></li>
+            <li><a href="/ateliers" class="hover:text-primary transition">Ateliers</a></li>
+            <li><a href="/intervenants" class="hover:text-primary transition">Intervenants</a></li>
+            <li><a href="/inscription" class="hover:text-primary transition">Inscription</a></li>
+            <li><a href="/faq" class="hover:text-primary transition">FAQ</a></li>
+            <li><a href="/editions-precedentes" class="hover:text-primary transition">Éditions précédentes</a></li>
+            <li><a href="/contact" class="hover:text-primary transition">Contact</a></li>
             <li><a href="#equipe" class="hover:text-primary transition">Public concerné</a></li>
             <li><a href="#pourquoi-participer" class="hover:text-primary transition">Pourquoi participer ?</a></li>
             <li><a href="#partenaires" class="hover:text-primary transition">Partenaires & Sponsors</a></li>

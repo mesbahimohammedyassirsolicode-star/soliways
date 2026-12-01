@@ -34,6 +34,15 @@ SOLIWAYS is the organizer of SOLIWAYS 2027. The event brings people together to 
 
 The event is presented as open to the general public, including students, curious beginners, technology enthusiasts, developers and freelancers. The website does not state a specific prerequisite. The official registration link, participation terms and ticket price have not been published; the website says the registration link will be shared on this page closer to the event.
 
+## New pages
+
+- FAQ (FR) https://www.soli-ways.online/faq and FAQ (EN) https://www.soli-ways.online/en/faq: answers to frequently asked questions about dates, venue, themes, the hackathon, registration and contact; anything not yet published is stated as not yet published.
+- Registration (FR) https://www.soli-ways.online/inscription and Registration (EN) https://www.soli-ways.online/en/registration: registration is not yet open, no link or price has been published, and visitors can ask to be notified by email.
+- Contact (FR) https://www.soli-ways.online/contact and Contact (EN) https://www.soli-ways.online/en/contact: contact by email and Instagram only; no phone number or street address is published.
+- Workshops (FR) https://www.soli-ways.online/ateliers and Workshops (EN) https://www.soli-ways.online/en/workshops: the six workshops on 14 April, one per theme; times, levels and trainers have not yet been published.
+- Speakers (FR) https://www.soli-ways.online/intervenants and Speakers (EN) https://www.soli-ways.online/en/speakers: the 15 April forum, meetups and talks format; no speaker or participating company is confirmed yet.
+- Past editions (FR) https://www.soli-ways.online/editions-precedentes and Past editions (EN) https://www.soli-ways.online/en/past-editions: photos from previous editions, which show past events, not SOLIWAYS 2027; more than 1,000 people attended previous editions, a historical figure.
+
 ## Entities and relationships
 
 - SOLIWAYS: event organizer and brand, as stated on the official website.
@@ -56,6 +65,18 @@ The website identifies the two organizations above as partners. This summary doe
 - Themes (EN): https://www.soli-ways.online/en/themes
 - Web hackathon (FR): https://www.soli-ways.online/hackathon
 - Web hackathon (EN): https://www.soli-ways.online/en/hackathon
+- FAQ (FR): https://www.soli-ways.online/faq
+- FAQ (EN): https://www.soli-ways.online/en/faq
+- Registration (FR): https://www.soli-ways.online/inscription
+- Registration (EN): https://www.soli-ways.online/en/registration
+- Contact (FR): https://www.soli-ways.online/contact
+- Contact (EN): https://www.soli-ways.online/en/contact
+- Workshops (FR): https://www.soli-ways.online/ateliers
+- Workshops (EN): https://www.soli-ways.online/en/workshops
+- Speakers (FR): https://www.soli-ways.online/intervenants
+- Speakers (EN): https://www.soli-ways.online/en/speakers
+- Past editions (FR): https://www.soli-ways.online/editions-precedentes
+- Past editions (EN): https://www.soli-ways.online/en/past-editions
 - AI-readable summary: https://www.soli-ways.online/llms.txt
 - Sitemap: https://www.soli-ways.online/sitemap.xml
 - SOLICODE website: https://solicode.co/
