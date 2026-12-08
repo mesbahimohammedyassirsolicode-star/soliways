@@ -47,7 +47,11 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Compiled Tailwind CSS -->
   <link rel="stylesheet" href="/assets/css/app.css">
@@ -269,17 +273,26 @@
   ]
 }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QK51GKPKLK"></script>
+  <!-- Google tag (gtag.js) - deferred until after load so it never blocks first paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-QK51GKPKLK');
+    var __gtagLoaded = false;
+    function loadGtag(){
+      if (__gtagLoaded) return; __gtagLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QK51GKPKLK';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-QK51GKPKLK');
+    }
+    if ('requestIdleCallback' in window) { requestIdleCallback(loadGtag, {timeout: 2500}); }
+    window.addEventListener('load', function(){ setTimeout(loadGtag, 1000); });
   </script>
 </head>
 <body class="bg-[#0b1323] text-slate-100 font-sans antialiased selection:bg-primary selection:text-white relative">
-  <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white">Skip to main content</a>
+  <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0E7C82] focus:text-white">Skip to main content</a>
   <!-- Shared atmospheric circuit background -->
   <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[520px] bg-primary/10 rounded-full blur-[130px]"></div>
@@ -356,7 +369,7 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
-          <a href="#program" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-heading font-semibold text-white bg-primary hover:bg-primary-hover active:scale-[0.98] transition-all duration-200 shadow-glow-primary group">
+          <a href="#program" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-heading font-semibold text-white bg-[#0E7C82] hover:bg-[#0B6B72] active:scale-[0.98] transition-all duration-200 shadow-glow-primary group">
             <span>Discover the program</span>
             <svg class="w-4 h-4 transform group-hover:translate-x-1 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
@@ -375,11 +388,11 @@
               <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-1">Full immersion</div>
             </div>
             <div class="text-center p-3 sm:p-5 border-t border-dark-border/60 xl:border-t-0 xl:border-l">
-              <div class="font-heading font-black text-2xl sm:text-3xl text-secondary tracking-tight">6 Themes</div>
+              <div class="font-heading font-black text-2xl sm:text-3xl text-[#7EA4E8] tracking-tight">6 Themes</div>
               <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-1">Workshops & Tech</div>
             </div>
             <div class="text-center p-3 sm:p-5 border-t border-l border-dark-border/60 xl:border-t-0">
-              <div class="font-heading font-black text-2xl sm:text-3xl text-accent tracking-tight">1 Hackathon</div>
+              <div class="font-heading font-black text-2xl sm:text-3xl text-[#A78BFA] tracking-tight">1 Hackathon</div>
               <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mt-1">Web development</div>
             </div>
           </div>
@@ -401,7 +414,7 @@
           <div class="lg:col-span-7 bg-gradient-to-br from-dark-surface to-dark border border-dark-border rounded-3xl p-8 sm:p-10 space-y-6 shadow-2xl relative overflow-hidden">
             <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
             <div class="space-y-3">
-              <span class="text-xs font-mono uppercase tracking-wider text-secondary font-semibold">Our Vision</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-[#7EA4E8] font-semibold">Our Vision</span>
               <h3 class="font-heading text-2xl font-bold text-white">We believe technology is more than a set of tools: it is a powerful driver of transformation.</h3>
               <p class="text-slate-400 text-sm leading-relaxed">Through SOLIWAYS, we aim to create an environment that brings together knowledge, creativity, and experience, where every participant can learn, share ideas, and take a new step in their personal and professional journey.</p>
             </div>
@@ -412,12 +425,12 @@
                 <p class="text-slate-400 text-xs leading-relaxed">Explore new concepts and various IT domains.</p>
               </div>
               <div class="space-y-2 bg-dark/60 p-4 rounded-2xl border border-dark-border/60">
-                <div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary font-bold text-sm">02</div>
+                <div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-[#7EA4E8] font-bold text-sm">02</div>
                 <h4 class="font-heading font-bold text-white text-base">Share</h4>
                 <p class="text-slate-400 text-xs leading-relaxed">Exchange ideas and discover inspiring experiences.</p>
               </div>
               <div class="space-y-2 bg-dark/60 p-4 rounded-2xl border border-dark-border/60">
-                <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent font-bold text-sm">03</div>
+                <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-[#A78BFA] font-bold text-sm">03</div>
                 <h4 class="font-heading font-bold text-white text-base">Create</h4>
                 <p class="text-slate-400 text-xs leading-relaxed">Put knowledge into practice through workshops and a hackathon.</p>
               </div>
@@ -430,7 +443,7 @@
               <div class="inline-block p-6 rounded-3xl bg-dark/90 border border-primary/30 shadow-glow-primary group-hover:scale-105 transition duration-300">
                 <picture>
                   <source srcset="/assets/img/logo-darkmode.webp" type="image/webp">
-                  <img src="/assets/img/logo-darkmode.png" alt="SOLIWAYS official logo" width="386" height="730" loading="lazy" decoding="async" class="h-44 w-auto mx-auto object-contain drop-shadow-[0_0_20px_rgba(37,166,172,0.45)]">
+                  <img src="/assets/img/logo-darkmode.png" alt="SOLIWAYS official logo" width="326" height="616" loading="lazy" decoding="async" class="h-44 w-auto mx-auto object-contain drop-shadow-[0_0_20px_rgba(37,166,172,0.45)]">
                 </picture>
               </div>
             </div>
@@ -475,18 +488,18 @@
         <header class="pr-top"><h2>Four days. A new<br>perspective.</h2><p class="pr-meta">April 13–16, 2027 · SOLICODE, Tangier</p></header>
         <div class="pr-card">
           <div class="pr-tabs" role="tablist" aria-label="Choose a day" aria-orientation="vertical" x-ref="tabs"><button class="pr-tab" type="button" role="tab" id="program-tab-01" aria-controls="program-panel" :aria-selected="activeDay === 0" :tabindex="activeDay === 0 ? 0 : -1" @click="selectDay(0)" @keydown="onTabKey($event, 0)"><span class="pr-day-label">DAY 01</span><span class="pr-day-date">APRIL 13</span><span class="pr-short">Opening &amp; Networking</span><span class="pr-arrow" aria-hidden="true">→</span></button><button class="pr-tab" type="button" role="tab" id="program-tab-02" aria-controls="program-panel" :aria-selected="activeDay === 1" :tabindex="activeDay === 1 ? 0 : -1" @click="selectDay(1)" @keydown="onTabKey($event, 1)"><span class="pr-day-label">DAY 02</span><span class="pr-day-date">APRIL 14</span><span class="pr-short">Specialized Workshops &amp; Opportunities Forum</span><span class="pr-arrow" aria-hidden="true">→</span></button><button class="pr-tab" type="button" role="tab" id="program-tab-03" aria-controls="program-panel" :aria-selected="activeDay === 2" :tabindex="activeDay === 2 ? 0 : -1" @click="selectDay(2)" @keydown="onTabKey($event, 2)"><span class="pr-day-label">DAY 03</span><span class="pr-day-date">APRIL 15</span><span class="pr-short">Meetups, Speakers &amp; Talks</span><span class="pr-arrow" aria-hidden="true">→</span></button><button class="pr-tab" type="button" role="tab" id="program-tab-04" aria-controls="program-panel" :aria-selected="activeDay === 3" :tabindex="activeDay === 3 ? 0 : -1" @click="selectDay(3)" @keydown="onTabKey($event, 3)"><span class="pr-day-label">DAY 04</span><span class="pr-day-date">APRIL 16</span><span class="pr-short">Hackathon — From Ideas to Solutions</span><span class="pr-arrow" aria-hidden="true">→</span></button></div>
-          <article class="pr-panel" id="program-panel" role="tabpanel" tabindex="0" :aria-labelledby="`program-tab-${selectedDay.id}`">
+          <div class="pr-panel" id="program-panel" role="tabpanel" tabindex="0" :aria-labelledby="`program-tab-${selectedDay.id}`">
             <div class="pr-panel-inner">
               <div class="pr-heading"><span class="pr-number" aria-hidden="true" x-text="selectedDay.id">01</span><div class="pr-info"><p class="pr-date-label" x-text="selectedDay.dateLabel">APRIL 13 · 2027</p><h3 class="pr-title" x-text="selectedDay.title">Opening &amp; Networking</h3></div><span class="pr-edition">SOLIWAYS / 2027</span></div>
               <p class="pr-description" x-text="selectedDay.description">The official launch of SOLIWAYS 2027 in an atmosphere focused on technology, exchange, and discovering new opportunities.</p>
               <ul class="pr-bullets"><template x-for="(bullet, index) in selectedDay.bullets" :key="`${selectedDay.id}-${index}`"><li class="pr-bullet"><span class="pr-check" aria-hidden="true">&#10003;</span><span x-text="bullet"></span></li></template></ul>            </div>
             <footer class="pr-footer"><span class="pr-motto"><i class="pr-dot" aria-hidden="true"></i> LEARN · CONNECT · CREATE</span><span x-text="`${selectedDay.id} / ${String(days.length).padStart(2, '0')}`">01 / 04</span></footer>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-        <p class="mt-8 text-center"><a href="/en/programme" class="font-semibold text-primary hover:underline">See the full four-day programme &rarr;</a></p>
+        <p class="mt-8 text-center"><a href="/en/programme" class="font-semibold text-primary underline">See the full four-day programme &rarr;</a></p>
     <section id="themes" class="py-20 sm:py-28 relative">
       <div class="max-w-7xl mx-auto px-6 sm:px-12 space-y-16">
         <div class="max-w-3xl space-y-4">
@@ -501,13 +514,13 @@
             <p class="text-slate-400 text-sm leading-relaxed">Designing and developing applications and websites.</p>
           </article>
           <article class="bg-gradient-to-b from-dark-surface to-dark border border-dark-border rounded-3xl p-6 sm:p-8 space-y-4 hover:border-secondary/50 transition duration-300 group shadow-card-dark hover:-translate-y-1">
-            <div class="flex items-center justify-between"><div class="w-12 h-12 rounded-2xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary group-hover:scale-110 transition duration-300"><span class="font-heading font-bold text-lg">02</span></div><span class="text-xs font-mono text-secondary font-bold">02</span></div>
-            <h3 class="font-heading text-xl font-bold text-white group-hover:text-secondary transition duration-200">Artificial Intelligence</h3>
+            <div class="flex items-center justify-between"><div class="w-12 h-12 rounded-2xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-[#7EA4E8] group-hover:scale-110 transition duration-300"><span class="font-heading font-bold text-lg">02</span></div><span class="text-xs font-mono text-[#7EA4E8] font-bold">02</span></div>
+            <h3 class="font-heading text-xl font-bold text-white group-hover:text-[#7EA4E8] transition duration-200">Artificial Intelligence</h3>
             <p class="text-slate-400 text-sm leading-relaxed">Discovering AI and its applications.</p>
           </article>
           <article class="bg-gradient-to-b from-dark-surface to-dark border border-dark-border rounded-3xl p-6 sm:p-8 space-y-4 hover:border-accent/50 transition duration-300 group shadow-card-dark hover:-translate-y-1">
-            <div class="flex items-center justify-between"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition duration-300"><span class="font-heading font-bold text-lg">03</span></div><span class="text-xs font-mono text-accent font-bold">03</span></div>
-            <h3 class="font-heading text-xl font-bold text-white group-hover:text-accent transition duration-200">AI Agents</h3>
+            <div class="flex items-center justify-between"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-[#A78BFA] group-hover:scale-110 transition duration-300"><span class="font-heading font-bold text-lg">03</span></div><span class="text-xs font-mono text-[#A78BFA] font-bold">03</span></div>
+            <h3 class="font-heading text-xl font-bold text-white group-hover:text-[#A78BFA] transition duration-200">AI Agents</h3>
             <p class="text-slate-400 text-sm leading-relaxed">Building intelligent agents that can carry out tasks.</p>
           </article>
           <article class="bg-gradient-to-b from-dark-surface to-dark border border-dark-border rounded-3xl p-6 sm:p-8 space-y-4 hover:border-emerald-400/50 transition duration-300 group shadow-card-dark hover:-translate-y-1">
@@ -529,13 +542,13 @@
       </div>
     </section>
 
-        <div class="text-center"><a href="/en/themes" class="font-semibold text-primary hover:underline">See the six themes in detail &rarr;</a></div>
+        <div class="text-center"><a href="/en/themes" class="font-semibold text-primary underline">See the six themes in detail &rarr;</a></div>
     <section id="team" class="py-20 sm:py-28 relative bg-[#0d1424]/75">
       <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <div class="relative bg-gradient-to-br from-dark-surface via-dark to-[#121c30] border border-dark-border rounded-3xl p-8 sm:p-14 overflow-hidden shadow-2xl">
           <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="max-w-4xl space-y-6 relative z-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/15 text-secondary border border-secondary/30 uppercase tracking-widest">Who can attend?</div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/15 text-[#7EA4E8] border border-secondary/30 uppercase tracking-widest">Who can attend?</div>
             <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Who is SOLIWAYS for?</h2>
             <p class="text-slate-300 text-base sm:text-lg leading-relaxed">SOLIWAYS is for anyone curious about technology and eager to learn, grow, and innovate.</p>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-300 text-sm sm:text-base">
@@ -605,12 +618,12 @@
       </div>
     </section>
 
-        <p class="text-center"><a href="/en/past-editions" class="font-semibold text-primary hover:underline">See past editions &rarr;</a></p>
+        <p class="text-center"><a href="/en/past-editions" class="font-semibold text-primary underline">See past editions &rarr;</a></p>
     <!-- SECTION: Partners -->
     <section id="partners" class="py-14 sm:py-18 relative">
       <div class="max-w-7xl mx-auto px-6 sm:px-12 space-y-8">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/15 text-secondary border border-secondary/30 uppercase tracking-widest">Partners</div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/15 text-[#7EA4E8] border border-secondary/30 uppercase tracking-widest">Partners</div>
           <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300">Partners</span></h2>
           <p class="text-slate-300 text-base sm:text-lg">Supporting the SOLIWAYS initiative.</p>
         </div>
@@ -635,7 +648,7 @@
     <section id="sponsors" class="py-14 sm:py-18 relative bg-[#0d1424]/75 border-y border-white/5">
       <div class="max-w-7xl mx-auto px-6 sm:px-12 space-y-8">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-accent/15 text-accent border border-accent/30 uppercase tracking-widest">Sponsors</div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-accent/15 text-[#A78BFA] border border-accent/30 uppercase tracking-widest">Sponsors</div>
           <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300">Sponsors</span></h2>
           <p class="text-slate-300 text-base sm:text-lg">Our sponsors will be announced soon.</p>
         </div>
@@ -653,10 +666,10 @@
           <div class="relative z-10 max-w-xl mx-auto bg-dark/70 border border-dark-border rounded-2xl p-6 space-y-4 backdrop-blur">
             <div class="flex items-center justify-center gap-2 text-sm font-semibold text-white"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span><span>Registrations coming soon</span></div>
             <p class="text-xs text-slate-400 leading-relaxed">The registration link will be available closer to the event on this page.</p>
-            <a href="mailto:soli-ways@soli-ways.online?subject=Notify%20me%20when%20SOLIWAYS%202027%20registration%20opens" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-heading font-semibold text-sm text-white bg-primary hover:bg-primary/80 transition"><span>Get notified when registration opens</span></a>
+            <a href="mailto:soli-ways@soli-ways.online?subject=Notify%20me%20when%20SOLIWAYS%202027%20registration%20opens" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-heading font-semibold text-sm text-white bg-[#0E7C82] hover:bg-[#0E7C82]/80 transition"><span>Get notified when registration opens</span></a>
           </div>
 
-          <p class="relative z-10 text-sm"><a href="/en/registration" class="font-semibold text-primary hover:underline">See the Registration page &rarr;</a></p>
+          <p class="relative z-10 text-sm"><a href="/en/registration" class="font-semibold text-primary underline">See the Registration page &rarr;</a></p>
         </div>
       </div>
     </section>
@@ -664,7 +677,7 @@
     <section id="practical" class="py-20 sm:py-28 relative bg-[#0d1424]/75">
       <div class="max-w-7xl mx-auto px-6 sm:px-12 space-y-16">
         <div class="max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/15 text-secondary border border-secondary/30 uppercase tracking-widest">Practical Info & FAQ</div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/15 text-[#7EA4E8] border border-secondary/30 uppercase tracking-widest">Practical Info & FAQ</div>
           <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Everything you need to know about <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300">SOLIWAYS 2027</span></h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -804,8 +817,8 @@
         <div class="lg:col-span-3 space-y-3">
           <span class="text-xs font-semibold uppercase tracking-wider text-white">Contact</span>
           <div class="space-y-2 text-xs text-slate-400">
-            <p><strong class="text-slate-300">Email:</strong> <a href="mailto:soli-ways@soli-ways.online" class="text-primary hover:underline transition">soli-ways@soli-ways.online</a></p>
-            <p><strong class="text-slate-300">Instagram:</strong> <a href="https://www.instagram.com/soli_ways/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline transition">@soli_ways</a></p>
+            <p><strong class="text-slate-300">Email:</strong> <a href="mailto:soli-ways@soli-ways.online" class="text-primary underline transition">soli-ways@soli-ways.online</a></p>
+            <p><strong class="text-slate-300">Instagram:</strong> <a href="https://www.instagram.com/soli_ways/" target="_blank" rel="noopener noreferrer" class="text-primary underline transition">@soli_ways</a></p>
           </div>
         </div>
       </div>
@@ -823,7 +836,7 @@
   </footer>
 
   <div x-data="scrollTop">
-    <button x-cloak x-show="visible" x-transition @click="scrollToTop()" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-primary text-white shadow-glow-primary hover:bg-primary-hover active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70" aria-label="Back to top">
+    <button x-cloak x-show="visible" x-transition @click="scrollToTop()" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#0E7C82] text-white shadow-glow-primary hover:bg-[#0B6B72] active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70" aria-label="Back to top">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
     </button>
   </div>

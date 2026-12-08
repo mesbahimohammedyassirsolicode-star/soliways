@@ -35,3 +35,6 @@
 }
 @media(max-width:360px){.soli-topbar-inner{padding-right:1rem;padding-left:1rem;}.soli-brand img{height:36px;max-width:148px;}}
 @media(prefers-reduced-motion:reduce){.soli-navigation,.soli-nav-link,.soli-registration{transition:none;}}
+
+/* PageSpeed a11y fixes (Dec 2026): darker teal buttons, lighter accent/secondary text, underlined links */
+.bg-\[\#0E7C82\]{--tw-bg-opacity:1;background-color:rgb(14 124 130/var(--tw-bg-opacity,1))}.focus\:bg-\[\#0E7C82\]:focus{--tw-bg-opacity:1;background-color:rgb(14 124 130/var(--tw-bg-opacity,1))}.group:hover .group-hover\:text-\[\#7EA4E8\]{--tw-text-opacity:1;color:rgb(126 164 232/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-\[\#A78BFA\]{--tw-text-opacity:1;color:rgb(167 139 250/var(--tw-text-opacity,1))}.hover\:bg-\[\#0B6B72\]:hover{--tw-bg-opacity:1;background-color:rgb(11 107 114/var(--tw-bg-opacity,1))}.hover\:bg-\[\#0E7C82\]\/80:hover{background-color:rgba(14,124,130,.8)}.text-\[\#7EA4E8\]{--tw-text-opacity:1;color:rgb(126 164 232/var(--tw-text-opacity,1))}.text-\[\#A78BFA\]{--tw-text-opacity:1;color:rgb(167 139 250/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}

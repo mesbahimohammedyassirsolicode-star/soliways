@@ -9,7 +9,11 @@
   <link rel="icon" type="image/png" href="/assets/img/logo-s.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Manrope:wght@400;500;600&display=swap">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   
   <link rel="stylesheet" href="/assets/css/app.css">
 </head>
@@ -48,7 +52,7 @@
       </div>
 
       <div class="pt-4">
-        <a href="/" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-heading font-semibold text-white bg-primary hover:bg-primary-hover active:scale-[0.98] transition shadow-glow-primary">
+        <a href="/" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-heading font-semibold text-white bg-[#0E7C82] hover:bg-[#0B6B72] active:scale-[0.98] transition shadow-glow-primary">
           <span>Revenir à l'accueil</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
